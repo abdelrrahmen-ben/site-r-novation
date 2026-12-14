@@ -10,22 +10,22 @@
 :root{
   /* ===== Couleurs (planche « Design tokens » de la maquette) ===== */
   /* Site entièrement clair (demande du client, 14/12/2026) : aucun fond foncé, pas de bleu. */
-  --chaux:#F7F4EE;          /* fond des pages ; texte dessus 14,0 */
-  --pierre:#ECE5DA;         /* cartes, avis, pied de page, bloc pros ; texte 12,2 */
-  --pierre-foncee:#DDD3C4;  /* case photo dans une carte pierre */
-  --lin:#F1E4D1;            /* sable : bande de preuves, déroulé, choix sélectionné ; texte 12,2 */
+  --chaux:#F1E8DA;          /* fond des pages, beige clair ; texte 12,6 */
+  --pierre:#E7DBC9;          /* cartes, avis, pied de page, bloc pros ; texte 11,2 */
+  --pierre-foncee:#D9CAB4;          /* case photo dans une carte pierre */
+  --lin:#ECD9BE;          /* sable : bande de preuves, déroulé, choix sélectionné ; texte 11,1 */
   --marque:#8E4B22;         /* brun cuivré, en texte seulement : liens, chiffres, coches, étoiles, contour du bouton devis ; 6,0 sur chaux, 5,3 sur sable */
   --marque-fonce:#743C1A;   /* survol des liens et du bouton devis */
-  --marque-pale:#F6E9DD;    /* fond du bouton devis au survol */
+  --marque-pale:#E9D3BB;          /* fond du bouton devis au survol */
   --cuivre:#D8915F;         /* fond du bouton d'appel (texte 5,9) ; jamais de texte cuivre */
   --cuivre-fonce:#C9804E;   /* survol du bouton d'appel : texte 4,9 */
   --ardoise:#2A2420;        /* texte principal (brun très foncé, jamais en fond) */
-  --zinc:#5E5650;           /* texte secondaire : 6,5 sur chaux, 5,7 sur pierre et sable */
-  --filet:#8F877F;          /* bord des champs et des choix (3,2 sur chaux), jamais de texte */
+  --zinc:#5A524B;          /* texte secondaire : 6,3 sur chaux, 5,6 sur pierre et sable */
+  --filet:#857C73;          /* bord des champs et des choix (3,4 sur chaux, 3,6 sur crème), jamais de texte */
   --joint:#DDD5C9;          /* séparateurs, bord des cartes blanches, bord de l'en-tête */
   --trait-pierre:#C9BFB0;   /* séparateurs sur fond pierre */
   --trait-pied:#D4CABB;     /* séparateur du pied de page */
-  --blanc:#FFFFFF;
+  --blanc:#F7EFE3;          /* crème : en-tête, formulaire, champs, cartes claires (aucun blanc pur sur le site) */
   --erreur:#A3221A;         /* messages d'erreur : 6,6 sur chaux */
   --voile-clair:var(--marque-pale); /* survol des boutons contour */
 
