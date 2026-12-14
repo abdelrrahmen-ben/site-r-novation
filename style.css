@@ -9,29 +9,31 @@
 
 :root{
   /* ===== Couleurs (planche « Design tokens » de la maquette) ===== */
-  --chaux:#F5F5F2;          /* fond des pages ; ardoise dessus 13,0 */
-  --pierre:#E3E0D8;         /* cartes, avis ; ardoise 10,8 */
-  --pierre-foncee:#D1CDC3;  /* case photo dans une carte pierre */
-  --lin:#D5E1E8;            /* bande de preuves, choix sélectionné, texte clair sur anthracite (10,7) */
-  --marque:#2E2A27;         /* anthracite chaud : en-tête, déroulé, bouton devis, liens ; blanc dessus 14,2, sur chaux 13,0 */
-  --marque-fonce:#1C1917;   /* survol du bouton devis */
-  --cuivre:#D8915F;         /* bouton d'appel (texte ardoise 5,5), numéros d'étapes sur anthracite (5,5) ; jamais de texte cuivre sur fond clair */
-  --cuivre-fonce:#C9804E;   /* survol du bouton d'appel : texte ardoise 4,5 */
-  --ardoise:#222C33;        /* texte, bloc pros, pied de page */
-  --zinc:#505B61;           /* texte secondaire : 6,4 sur chaux, 5,3 sur pierre, 5,2 sur lin */
-  --filet:#858D91;          /* bord des champs et des choix (3,1 sur chaux), jamais de texte */
-  --joint:#CDD0CB;          /* séparateurs, bord des cartes blanches */
-  --trait-pierre:#BDB8AD;   /* séparateurs sur fond pierre */
-  --trait-pied:#3C4850;     /* séparateur du pied de page */
+  /* Site entièrement clair (demande du client, 14/12/2026) : aucun fond foncé, pas de bleu. */
+  --chaux:#F7F4EE;          /* fond des pages ; texte dessus 14,0 */
+  --pierre:#ECE5DA;         /* cartes, avis, pied de page, bloc pros ; texte 12,2 */
+  --pierre-foncee:#DDD3C4;  /* case photo dans une carte pierre */
+  --lin:#F1E4D1;            /* sable : bande de preuves, déroulé, choix sélectionné ; texte 12,2 */
+  --marque:#8E4B22;         /* brun cuivré, en texte seulement : liens, chiffres, coches, étoiles, contour du bouton devis ; 6,0 sur chaux, 5,3 sur sable */
+  --marque-fonce:#743C1A;   /* survol des liens et du bouton devis */
+  --marque-pale:#F6E9DD;    /* fond du bouton devis au survol */
+  --cuivre:#D8915F;         /* fond du bouton d'appel (texte 5,9) ; jamais de texte cuivre */
+  --cuivre-fonce:#C9804E;   /* survol du bouton d'appel : texte 4,9 */
+  --ardoise:#2A2420;        /* texte principal (brun très foncé, jamais en fond) */
+  --zinc:#5E5650;           /* texte secondaire : 6,5 sur chaux, 5,7 sur pierre et sable */
+  --filet:#8F877F;          /* bord des champs et des choix (3,2 sur chaux), jamais de texte */
+  --joint:#DDD5C9;          /* séparateurs, bord des cartes blanches, bord de l'en-tête */
+  --trait-pierre:#C9BFB0;   /* séparateurs sur fond pierre */
+  --trait-pied:#D4CABB;     /* séparateur du pied de page */
   --blanc:#FFFFFF;
   --erreur:#A3221A;         /* messages d'erreur : 6,6 sur chaux */
-  --voile-clair:rgba(245,245,242,.12); /* survol des boutons contour sur fond sombre */
+  --voile-clair:var(--marque-pale); /* survol des boutons contour */
 
   /* ===== Ombres (teintées ardoise, jamais sur les cartes) ===== */
-  --ombre-etiquette:0 14px 34px -16px rgba(34,44,51,.45);
-  --ombre-barre:0 -8px 20px -14px rgba(34,44,51,.4);
-  --ombre-form:0 18px 40px -28px rgba(34,44,51,.5);
-  --ombre-poignee:0 6px 18px -6px rgba(34,44,51,.45);
+  --ombre-etiquette:0 14px 34px -16px rgba(42,36,32,.45);
+  --ombre-barre:0 -8px 20px -14px rgba(42,36,32,.4);
+  --ombre-form:0 18px 40px -28px rgba(42,36,32,.5);
+  --ombre-poignee:0 6px 18px -6px rgba(42,36,32,.45);
   --anneau-focus:3px solid var(--marque);
 
   /* ===== Polices ===== */
@@ -70,8 +72,8 @@
   --survol:180ms; --appui:120ms; --leve:-2px; --enfonce:.97;
   --sortie:cubic-bezier(.22,1,.36,1);   /* départ vif, arrivée douce : apparitions, menu, en-tête */
   --duree-revele:.7s; --decalage:70ms; --montee:18px; --zoom-photo:1.04; --duree-photo:.7s;
-  --ombre-survol:0 10px 22px -12px rgba(34,44,51,.55);   /* sous un bouton survolé */
-  --ombre-entete:0 10px 28px -18px rgba(28,25,23,.7);    /* sous l'en-tête quand la page défile */
+  --ombre-survol:0 10px 22px -12px rgba(42,36,32,.55);   /* sous un bouton survolé */
+  --ombre-entete:0 10px 28px -18px rgba(42,36,32,.35);    /* sous l'en-tête quand la page défile */
 }
 @media (min-width:48rem){
   :root{--marge:40px; --t1:2.75rem; --t2:2.25rem; --t2-petit:1.75rem; --t3:1.5rem; --t-chiffre:2.75rem; --t-numero:2.5rem;
@@ -96,9 +98,8 @@ a{color:var(--marque)}
 img,svg{display:block;max-width:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:var(--anneau-focus);outline-offset:3px}
-.fond-marque :focus-visible,.fond-ardoise :focus-visible,.entete :focus-visible,.pied :focus-visible,.barre-utile :focus-visible{outline-color:var(--cuivre)}
 .conteneur{max-width:var(--largeur-max);margin:0 auto;padding:0 var(--marge)}
-.evitement{position:absolute;left:8px;top:-60px;z-index:30;background:var(--ardoise);color:var(--chaux);padding:10px 16px;border-radius:var(--rayon-m)}
+.evitement{position:absolute;left:8px;top:-60px;z-index:30;background:var(--blanc);color:var(--ardoise);border:2px solid var(--marque);padding:10px 16px;border-radius:var(--rayon-m)}
 .evitement:focus{top:8px}
 .visuellement-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 main:focus{outline:none}
@@ -109,8 +110,8 @@ a[href^="tel:"]{white-space:nowrap}
 .lien-fort::after{content:"→";display:inline-block;margin-left:6px;transition:transform var(--survol) var(--sortie);text-decoration:none}
 .fond-lin{background:var(--lin)}
 .fond-pierre{background:var(--pierre)}
-.fond-marque{background:var(--marque);color:var(--chaux)}
-.fond-ardoise{background:var(--ardoise);color:var(--chaux)}
+.fond-marque{background:var(--lin);color:var(--ardoise)}
+.fond-ardoise{background:var(--pierre);color:var(--ardoise)}
 .section{padding:var(--section) 0 var(--section-bas)}
 .section-sans-haut{padding-top:0}
 
@@ -120,10 +121,10 @@ a[href^="tel:"]{white-space:nowrap}
 .bouton:active,.leve:active{transform:scale(var(--enfonce))}
 .bouton .icone{width:20px;height:20px;flex:none}
 .bouton-appel{background:var(--cuivre);color:var(--ardoise)}
-.bouton-devis{background:var(--marque);color:var(--blanc)}
+.bouton-devis{background:var(--blanc);color:var(--marque);border:2px solid var(--marque)}
 .bouton-clair{background:var(--chaux);color:var(--ardoise)}
 .bouton-retour{background:var(--blanc);color:var(--ardoise);border:1px solid var(--filet)}
-.bouton-contour{background:transparent;color:var(--chaux);border:1px solid var(--lin);min-height:var(--bouton-entete);padding:0 18px;border-radius:var(--rayon-m);font-size:1rem}
+.bouton-contour{background:transparent;color:var(--ardoise);border:1px solid var(--filet);min-height:var(--bouton-entete);padding:0 18px;border-radius:var(--rayon-m);font-size:1rem}
 .bouton-grand{min-height:var(--bouton)}
 .bouton[disabled]{opacity:.6;cursor:not-allowed}
 .actions{display:flex;flex-direction:column;gap:10px}
@@ -135,13 +136,13 @@ a[href^="tel:"]{white-space:nowrap}
 @keyframes pulsation{0%{opacity:0}15%{opacity:.7}45%{opacity:0}100%{opacity:0}}
 @media (hover:hover) and (pointer:fine){
   .bouton-appel:hover{background:var(--cuivre-fonce)}
-  .bouton-devis:hover{background:var(--marque-fonce)}
+  .bouton-devis:hover{background:var(--marque-pale);color:var(--marque-fonce);border-color:var(--marque-fonce)}
   .bouton-contour:hover{background:var(--voile-clair)}
   .bouton-retour:hover,.bouton-clair:hover{background:var(--pierre)}
   .leve{transition:transform var(--survol) ease-out}
   .leve:hover{transform:translateY(var(--leve))}
-  a:hover{color:var(--ardoise)}
-  .nav a:hover{color:var(--blanc)}
+  a:hover{color:var(--marque-fonce)}
+  .nav a:hover{color:var(--marque)}
   .nav a:hover::after{transform:scaleX(1);transform-origin:left}
   .bouton:hover{transform:translateY(-1px);box-shadow:var(--ombre-survol)}
   .bouton:hover:active{transform:scale(var(--enfonce));box-shadow:none}
@@ -152,36 +153,36 @@ a[href^="tel:"]{white-space:nowrap}
 }
 
 /* ---------- Barre utilitaire et en-tête ---------- */
-.barre-utile{display:none;background:var(--ardoise);color:var(--lin);font-size:.875rem}
+.barre-utile{display:none;background:var(--pierre);color:var(--zinc);font-size:.875rem}
 .barre-utile .conteneur{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:8px;padding-bottom:8px}
-.barre-utile a{color:var(--chaux)}
-.entete{background:var(--marque);color:var(--chaux);position:sticky;top:0;z-index:15;transition:transform .4s var(--sortie),box-shadow .3s ease-out}
+.barre-utile a{color:var(--ardoise)}
+.entete{background:var(--blanc);color:var(--ardoise);border-bottom:1px solid var(--joint);position:sticky;top:0;z-index:15;transition:transform .4s var(--sortie),box-shadow .3s ease-out}
 .entete.defile{box-shadow:var(--ombre-entete)}
 .entete.cachee{transform:translateY(-100%)}
 .entete .conteneur{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;padding-top:12px;padding-bottom:12px}
-.logo{color:var(--chaux);text-decoration:none;display:flex;flex-direction:column}
+.logo{color:var(--ardoise);text-decoration:none;display:flex;flex-direction:column}
 .logo-nom{font-family:var(--police-titre);font-weight:700;font-size:var(--t-logo);line-height:1.1;letter-spacing:.01em}
-.logo-metier{font-size:.8125rem;line-height:1.3;color:var(--lin)}
+.logo-metier{font-size:.8125rem;line-height:1.3;color:var(--zinc)}
 .nav,.entete-actions{display:none}
-.nav a{color:var(--chaux);text-decoration:none}
+.nav a{color:var(--ardoise);text-decoration:none}
 .nav a{position:relative;padding:6px 0}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--cuivre);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--sortie)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--marque);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--sortie)}
 .nav a[aria-current="page"]::after{transform:scaleX(1)}
-.bouton-menu{display:inline-flex;align-items:center;justify-content:center;width:var(--cible);height:var(--cible);padding:0;border-radius:var(--rayon-m);border:1px solid var(--lin);background:transparent;color:var(--chaux);font-weight:600;font-size:.9375rem;cursor:pointer}
+.bouton-menu{display:inline-flex;align-items:center;justify-content:center;width:var(--cible);height:var(--cible);padding:0;border-radius:var(--rayon-m);border:1px solid var(--filet);background:transparent;color:var(--ardoise);font-weight:600;font-size:.9375rem;cursor:pointer}
 .bouton-menu .icone{width:22px;height:22px}
 .entete .bouton-appel{min-height:var(--bouton-entete);padding:0 18px;border-radius:var(--rayon-m);font-size:1rem;gap:8px}
 .entete .bouton-appel .icone{width:18px;height:18px}
 /* Panneau du menu (téléphone et tablette) : absent tant qu'il est fermé */
-.panneau{position:fixed;inset:0;z-index:20;background:var(--marque);color:var(--chaux);padding:12px var(--marge) 24px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
+.panneau{position:fixed;inset:0;z-index:20;background:var(--chaux);color:var(--ardoise);padding:12px var(--marge) 24px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
 .panneau[hidden]{display:none}
 .menu-ouvert{overflow:hidden}
 .panneau-haut{display:flex;justify-content:space-between;align-items:center;min-height:var(--cible)}
-.bouton-fermer{height:var(--cible);padding:0 14px;border-radius:var(--rayon-m);border:1px solid var(--lin);background:transparent;color:var(--chaux);font-weight:600;cursor:pointer}
+.bouton-fermer{height:var(--cible);padding:0 14px;border-radius:var(--rayon-m);border:1px solid var(--filet);background:transparent;color:var(--ardoise);font-weight:600;cursor:pointer}
 .panneau nav{display:flex;flex-direction:column}
-.panneau nav a{color:var(--chaux);text-decoration:none;font-family:var(--police-titre);font-weight:700;font-size:1.5rem;padding:10px 0;border-bottom:1px solid rgba(213,225,232,.25)}
-.panneau nav a[aria-current="page"]{color:var(--cuivre)}
+.panneau nav a{color:var(--ardoise);text-decoration:none;font-family:var(--police-titre);font-weight:700;font-size:1.5rem;padding:10px 0;border-bottom:1px solid var(--joint)}
+.panneau nav a[aria-current="page"]{color:var(--marque)}
 .panneau-actions{display:flex;flex-direction:column;gap:10px}
-.panneau .bouton-devis{background:var(--chaux);color:var(--ardoise)}
+.panneau .bouton-devis{background:var(--blanc)}
 
 /* ---------- Hero ---------- */
 .hero{padding:28px 0 32px}
@@ -235,15 +236,15 @@ a[href^="tel:"]{white-space:nowrap}
 .carte-photo .carte-texte{padding-top:14px}
 .carte-blanche{background:var(--blanc);border:1px solid var(--joint)}
 .carte-blanche .carte-vignette{aspect-ratio:16/9;background:var(--lin);border-radius:var(--rayon-m);margin:0 16px 16px;width:auto;font-size:var(--t-mini)}
-.carte-verte{background:var(--marque);color:var(--chaux)}
-.carte-verte .carte-texte p{color:var(--lin)}
-.carte-verte .carte-texte .carte-prix{color:var(--chaux)}
+.carte-verte{background:var(--lin);color:var(--ardoise)}
+.carte-verte .carte-texte p{color:var(--zinc)}
+.carte-verte .carte-texte .carte-prix{color:var(--ardoise)}
 .carte-filet{background:var(--chaux);border:2px solid var(--ardoise);border-radius:var(--rayon-s)}
-.carte-lin{background:var(--lin)}
-.carte-large{background:var(--ardoise);color:var(--chaux)}
-.carte-large .photo{background:var(--zinc);color:var(--chaux)}
-.carte-large .carte-texte p{color:var(--pierre)}
-.carte-large .carte-texte .carte-prix{color:var(--chaux)}
+.carte-lin{background:var(--pierre)}
+.carte-large{background:var(--lin);color:var(--ardoise)}
+.carte-large .photo{background:var(--pierre-foncee);color:var(--zinc)}
+.carte-large .carte-texte p{color:var(--zinc)}
+.carte-large .carte-texte .carte-prix{color:var(--ardoise)}
 
 /* ---------- Avant / après ---------- */
 .aa-section{display:flex;flex-direction:column;gap:14px}
@@ -260,7 +261,7 @@ a[href^="tel:"]{white-space:nowrap}
 .aa-poignee{position:absolute;top:50%;left:var(--pos);width:30px;height:60px;margin:-30px 0 0 -15px;border-radius:var(--rayon-m);background:var(--chaux);box-shadow:var(--ombre-poignee);display:flex;align-items:center;justify-content:center;gap:5px;pointer-events:none}
 .aa-poignee span{width:2px;height:24px;background:var(--marque)}
 .aa-etiquette{position:absolute;top:12px;padding:5px 10px;border-radius:var(--rayon-s);font-size:.875rem;font-weight:600;pointer-events:none}
-.aa-etiquette-avant{left:12px;background:var(--ardoise);color:var(--chaux)}
+.aa-etiquette-avant{left:12px;background:var(--blanc);color:var(--ardoise)}
 .aa-etiquette-apres{right:12px;background:var(--chaux);color:var(--ardoise)}
 .aa-curseur{position:absolute;inset:0;width:100%;height:100%;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:ew-resize;touch-action:pan-y}
 .aa-curseur:focus{outline:none}
@@ -274,10 +275,10 @@ a[href^="tel:"]{white-space:nowrap}
 .fond-marque h2{margin-bottom:22px}
 .deroule{display:flex;flex-direction:column}
 .deroule li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding-bottom:18px}
-.etape-numero{font-family:var(--police-titre);font-weight:700;font-size:var(--t-numero);line-height:1;color:var(--cuivre)}
+.etape-numero{font-family:var(--police-titre);font-weight:700;font-size:var(--t-numero);line-height:1;color:var(--marque)}
 .deroule li div{display:flex;flex-direction:column;gap:2px}
 .deroule strong{font-size:1.0625rem}
-.deroule span:not(.etape-numero){font-size:var(--t-secondaire);color:var(--lin)}
+.deroule span:not(.etape-numero){font-size:var(--t-secondaire);color:var(--zinc)}
 
 /* ---------- Réalisations ---------- */
 .realisations{align-items:flex-start}
@@ -290,9 +291,9 @@ a[href^="tel:"]{white-space:nowrap}
 .realisation-paysage .photo{aspect-ratio:4/3;background:var(--lin)}
 .realisation-large .photo{aspect-ratio:16/9}
 .realisation-carre .photo{aspect-ratio:1/1}
-.realisation-carre a{background:var(--ardoise);color:var(--chaux);border-radius:var(--rayon-xl);padding:16px}
-.realisation-carre .photo{background:var(--zinc);color:var(--chaux);border-radius:var(--rayon-m)}
-.realisation-carre .realisation-details{color:var(--pierre)}
+.realisation-carre a{background:var(--lin);color:var(--ardoise);border-radius:var(--rayon-xl);padding:16px}
+.realisation-carre .photo{background:var(--pierre-foncee);color:var(--zinc);border-radius:var(--rayon-m)}
+.realisation-carre .realisation-details{color:var(--zinc)}
 .realisations-page{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:24px;align-items:start}
 .realisations-page .realisation{width:auto}
 
@@ -326,8 +327,8 @@ svg.plan{width:100%;height:auto;background:var(--lin);border-radius:var(--rayon-
 .section-pros{padding:30px 0}
 .pros{display:flex;flex-direction:column;gap:12px}
 .pros h2{font-size:var(--t2-petit);line-height:1.12;margin-bottom:8px}
-.pros p{font-size:var(--t-secondaire);color:var(--pierre)}
-.pros .bouton-contour{align-self:flex-start;border-color:var(--pierre)}
+.pros p{font-size:var(--t-secondaire);color:var(--zinc)}
+.pros .bouton-contour{align-self:flex-start;border-color:var(--filet)}
 
 /* ---------- Devis en 3 étapes ---------- */
 .devis-section{display:flex;flex-direction:column;gap:16px}
@@ -360,7 +361,7 @@ svg.plan{width:100%;height:auto;background:var(--lin);border-radius:var(--rayon-
 .choix-creneau{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
 .choix-creneau input{position:absolute;opacity:0;width:1px;height:1px}
 .choix-creneau{position:relative}
-.choix-creneau:has(input:checked){background:var(--marque);color:var(--chaux);border-color:var(--marque)}
+.choix-creneau:has(input:checked){background:var(--lin);color:var(--ardoise);border:2px solid var(--marque)}
 .choix-heures{font-weight:400;font-size:var(--t-mini)}
 .choix-photos{position:relative;border-style:dashed;justify-content:center}
 .choix-photos .icone{width:22px;height:22px}
@@ -410,8 +411,8 @@ svg.plan{width:100%;height:auto;background:var(--lin);border-radius:var(--rayon-
 .formule-prix{font-weight:700;font-size:1.125rem}
 .formule p{font-size:var(--t-base);color:var(--zinc)}
 .formule-1{background:var(--blanc);border:1px solid var(--joint)}
-.formule-2{background:var(--marque);color:var(--chaux);border-radius:var(--rayon-2xl)}
-.formule-2 p,.formule-etiquette{color:var(--lin);font-size:var(--t-secondaire)}
+.formule-2{background:var(--lin);color:var(--ardoise);border:2px solid var(--cuivre);border-radius:var(--rayon-2xl)}
+.formule-2 p,.formule-etiquette{color:var(--zinc);font-size:var(--t-secondaire)}
 .formule-2 h3{font-size:calc(var(--t3) + 4px)}
 .formule-3{border:2px solid var(--marque)}
 .formule-3 p{color:var(--ardoise)}
@@ -428,7 +429,7 @@ svg.plan{width:100%;height:auto;background:var(--lin);border-radius:var(--rayon-
 .bandeau-appel{padding:36px 0}
 .bandeau-appel .conteneur{display:flex;flex-direction:column;gap:20px}
 .bandeau-appel h2{font-size:var(--t2-petit);line-height:1.1;margin-bottom:6px}
-.bandeau-appel p{color:var(--lin)}
+.bandeau-appel p{color:var(--zinc)}
 .tarifs{display:flex;flex-direction:column;gap:40px}
 .tarif .tete-section{margin-bottom:8px}
 .tarif .tete-section .lien-fort{display:inline}
@@ -447,21 +448,21 @@ tbody th{font-weight:700}
 .contact-actions{display:flex}
 
 /* ---------- Pied de page et barre d'appel ---------- */
-.pied{background:var(--ardoise);color:var(--lin);font-size:var(--t-secondaire)}
+.pied{background:var(--pierre);color:var(--zinc);font-size:var(--t-secondaire)}
 .pied .conteneur{padding-top:32px;padding-bottom:28px;display:flex;flex-direction:column;gap:20px}
-.pied a{color:var(--lin)}
+.pied a{color:var(--zinc)}
 .pied-colonnes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
 .pied-colonnes > *{display:flex;flex-direction:column;gap:6px}
 .pied-entreprise{grid-column:1/-1;gap:2px}
 .pied-services{display:none}
-.pied-colonnes strong{color:var(--chaux)}
-.pied-nom{font-family:var(--police-titre);font-weight:700;font-size:1.375rem;color:var(--chaux)}
-.pied-tel{color:var(--chaux);font-weight:700}
-.pied a.pied-tel{color:var(--chaux)}
+.pied-colonnes strong{color:var(--ardoise)}
+.pied-nom{font-family:var(--police-titre);font-weight:700;font-size:1.375rem;color:var(--ardoise)}
+.pied-tel{color:var(--ardoise);font-weight:700}
+.pied a.pied-tel{color:var(--ardoise)}
 .pied-autres{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:var(--t-base);font-weight:600}
-.pied .pied-autres a{color:var(--chaux)}
+.pied .pied-autres a{color:var(--ardoise)}
 .pied-bas{border-top:1px solid var(--trait-pied);padding-top:14px;display:flex;flex-direction:column;gap:6px;font-size:var(--t-mini)}
-.pied-demo{font-weight:700;color:var(--chaux)}
+.pied-demo{font-weight:700;color:var(--ardoise)}
 .barre-appel{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--chaux);border-top:1px solid var(--joint);padding:10px 12px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px;box-shadow:var(--ombre-barre)}
 .barre-appel .bouton{min-height:52px;font-size:1rem;padding:0 12px;gap:8px}
 .barre-appel .icone{width:18px;height:18px}
@@ -521,7 +522,7 @@ tbody th{font-weight:700}
   .section-aa{padding-top:8px}
   .fond-marque h2{margin-bottom:40px}
   .deroule{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:28px}
-  .deroule li{display:flex;flex-direction:column;gap:6px;border-top:2px solid var(--lin);padding:16px 0 0}
+  .deroule li{display:flex;flex-direction:column;gap:6px;border-top:2px solid var(--trait-pierre);padding:16px 0 0}
   .deroule strong{font-size:1.125rem}
   .deroule span:not(.etape-numero){font-size:1rem}
   .realisations{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}

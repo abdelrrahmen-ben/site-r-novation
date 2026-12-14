@@ -64,7 +64,7 @@ def service(id_):
 
 
 # Couleurs hors CSS par nature : theme-color et icône d'onglet (même palette que :root de style.css).
-COULEUR_MARQUE, COULEUR_CUIVRE = "#2E2A27", "#D8915F"
+COULEUR_MARQUE, COULEUR_CUIVRE, COULEUR_ENTETE = "#8E4B22", "#D8915F", "#FFFFFF"
 
 # ---------- Icônes (maquette) ----------
 def icone(trace, classe="icone"):
@@ -240,7 +240,7 @@ def page(fichier, title, description, corps, courant="", fil=None, jsonld=(), au
 <title>{E(title)}</title>
 <meta name="description" content="{E(description)}">
 {canon}
-<meta name="theme-color" content="{COULEUR_MARQUE}">
+<meta name="theme-color" content="{COULEUR_ENTETE}">
 <meta name="format-detection" content="telephone=no">
 {'<meta name="robots" content="noindex">' if fichier == "404.html" else ""}
 <meta property="og:type" content="website">
