@@ -123,10 +123,10 @@ a[href^="tel:"]{white-space:nowrap}
 .bouton[disabled]{opacity:.6;cursor:not-allowed}
 .actions{display:flex;flex-direction:column;gap:10px}
 .lien-bouton{background:none;border:0;padding:0;min-height:var(--cible);color:var(--sapin);font-weight:600;text-decoration:underline;cursor:pointer}
-/* Halo jaune du bouton d'appel : 4 s en boucle, après 2 s (maquette) */
+/* Halo jaune du bouton d'appel : 4 s en boucle, après 2 s, seulement en haut de l'accueil */
 .appel{position:relative}
 .appel::after{content:"";position:absolute;inset:-4px;border-radius:var(--rayon-xl);box-shadow:0 0 0 3px var(--jaune);opacity:0;pointer-events:none}
-.js-anime .appel::after{animation:pulsation 4s ease-out 2s infinite}
+.js-anime .hero-accueil .appel::after{animation:pulsation 4s ease-out 2s infinite}
 @keyframes pulsation{0%{opacity:0}15%{opacity:.7}45%{opacity:0}100%{opacity:0}}
 @media (hover:hover) and (pointer:fine){
   .bouton-appel:hover{background:var(--jaune-fonce)}
@@ -181,6 +181,9 @@ a[href^="tel:"]{white-space:nowrap}
 .hero-visuel{position:relative}
 .photo{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;background:var(--pierre);color:var(--zinc);font-size:var(--t-petit);border-radius:var(--rayon-l);aspect-ratio:4/3;width:100%}
 .hero-photo{margin-top:4px}
+.photo-img{padding:0;overflow:hidden}
+.photo-img picture{display:contents}
+.photo-img img{width:100%;height:100%;object-fit:cover}
 .etiquette-photo{position:absolute;left:12px;bottom:-14px;background:var(--chaux);border-radius:var(--rayon-m);padding:8px 12px;box-shadow:var(--ombre-etiquette);font-size:var(--t-petit);line-height:1.35;display:flex;flex-direction:column}
 .etiquette-photo span{color:var(--zinc)}
 
@@ -361,8 +364,6 @@ svg.plan{width:100%;height:auto;background:var(--lin);border-radius:var(--rayon-
 .champ .aide{margin-top:6px}
 .erreur{color:var(--erreur);font-size:var(--t-petit);font-weight:600;margin-top:6px}
 .recap{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;background:var(--chaux);border-radius:var(--rayon-m);padding:4px 14px;font-size:var(--t-petit)}
-.accord{display:flex;gap:10px;align-items:flex-start;font-size:var(--t-secondaire);cursor:pointer}
-.accord input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--sapin)}
 .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .etape-boutons{display:flex;gap:10px;flex-wrap:wrap}
 .etape-boutons .bouton{min-height:54px;padding:0 28px;font-size:1.0625rem}
@@ -525,7 +526,6 @@ tbody th{font-weight:700}
   .avis-liste{flex:999 1 600px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
   .avis-liste > li{width:auto}
   .avis-liste > li:first-child{grid-column:1/-1}
-  .avis-liste .etoiles{display:none}
   .avis-carte{padding:22px;border-radius:var(--rayon-l)}
   .avis-carte figcaption{font-size:var(--t-secondaire)}
   .avis-grande{padding:28px;border-radius:14px;gap:12px}

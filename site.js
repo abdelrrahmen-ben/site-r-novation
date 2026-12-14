@@ -194,10 +194,9 @@ function devis() {
         const ok = n.startsWith("+33") ? /^\+33[1-9]\d{8}$/.test(n) : /^(0[1-9]\d{8}|\+[1-9]\d{7,14})$/.test(n);
         return ok ? "" : "Ce numéro semble incomplet : 10 chiffres, par exemple 06 12 34 56 78.";
       },
-      email: () => !valeur("email") || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valeur("email")) ? "" : "Cette adresse semble incomplète, par exemple prenom@exemple.fr. Vous pouvez aussi laisser ce champ vide.",
-      accord: () => form.elements.accord.checked ? "" : "Cochez la case pour que nous puissions traiter votre demande."
+      email: () => !valeur("email") || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valeur("email")) ? "" : "Cette adresse semble incomplète, par exemple prenom@exemple.fr. Vous pouvez aussi laisser ce champ vide."
     };
-    const parEtape = [["projet"], ["commune", "surface"], ["nom", "telephone", "email", "accord"]];
+    const parEtape = [["projet"], ["commune", "surface"], ["nom", "telephone", "email"]];
     function verifier(nom) {
       const texte = regles[nom](), zone = form.querySelector(`[data-erreur="${nom}"]`);
       const champ = form.elements[nom], cible = champ instanceof RadioNodeList ? champ[0] : champ;

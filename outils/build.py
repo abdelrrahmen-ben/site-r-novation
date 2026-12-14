@@ -86,9 +86,42 @@ def bouton_appel(texte=None, classe=""):
     return f'<a class="bouton bouton-appel appel{" " + classe if classe else ""}" href="{TEL_LIEN}">{TEL_SVG}{E(t)}</a>'
 
 
-def photo(texte, classe=""):
-    """Case photo de la maquette : fond uni et légende « Photo : … », à remplacer par une vraie photo."""
-    return f'<div class="photo{" " + classe if classe else ""}">{E(texte)}</div>'
+PHOTOS = set()                                         # (identifiant Unsplash, largeur) utilisés par les pages
+
+
+def unsplash(pid, w):
+    """Photo Unsplash servie par le site lui-même (images/) : l'adresse IP des visiteurs n'est envoyée à aucun tiers.
+    Les fichiers manquants sont téléchargés une fois par telecharger_photos()."""
+    PHOTOS.add((pid, w))
+    return f"images/{pid}-{w}.webp"
+
+
+def telecharger_photos():
+    import urllib.request
+    dossier = RACINE / "images"
+    dossier.mkdir(exist_ok=True)
+    for pid, w in sorted(PHOTOS):
+        f = dossier / f"{pid}-{w}.webp"
+        if f.exists():
+            continue
+        url = f"https://images.unsplash.com/{pid}?fm=webp&fit=crop&q=70&w={w}"
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "build-renovation"}), timeout=30) as r:
+            f.write_bytes(r.read())
+        print("photo téléchargée :", f.name)
+
+
+def photo(texte, classe="", sizes="(min-width: 64rem) 560px, 100vw", prioritaire=False):
+    """Case photo de la maquette. Si contenu.PHOTOS donne une photo pour ce texte : image responsive servie par le site
+    (dimensions réservées par la case, chargement différé sauf en haut de page). Sinon : la case grise « Photo : … »."""
+    c = "photo" + (" " + classe if classe else "")
+    if texte not in C.PHOTOS:
+        return f'<div class="{c}">{E(texte)}</div>'
+    pid, alt = C.PHOTOS[texte]
+    mobile = ", ".join(f"{unsplash(pid, w)} {w}w" for w in (480, 800))
+    grand = ", ".join(f"{unsplash(pid, w)} {w}w" for w in (480, 800, 1200))
+    attrs = ' fetchpriority="high"' if prioritaire else ' loading="lazy"'
+    return (f'<div class="{c} photo-img"><picture><source media="(max-width: 47.99rem)" srcset="{mobile}" sizes="{sizes}">'
+            f'<img src="{unsplash(pid, 800)}" srcset="{grand}" sizes="{sizes}" alt="{E(alt)}" width="1200" height="800" decoding="async"{attrs}></picture></div>')
 
 
 # ---------- En-tête, pied de page, barre d'appel ----------
@@ -261,7 +294,7 @@ def cartes_services(niveau="h3"):
         if st == "photo":
             inner = photo(s["photo"], "carte-photo") + f'<div class="carte-texte">{texte}</div>'
         elif st == "blanche":
-            inner = f'<div class="carte-texte">{texte}</div>' + photo(s["photo"], "carte-vignette")
+            inner = f'<div class="carte-texte">{texte}</div>' + photo(s["photo"], "carte-vignette", sizes="(min-width: 48rem) 132px, 272px")
         elif st == "large":
             inner = photo(s["photo"], "carte-photo") + f'<div class="carte-texte">{texte}</div>'
         else:
@@ -402,11 +435,9 @@ def formulaire_devis(id_="devis-form"):
     {champ("telephone", "Téléphone", "tel", "tel", ' inputmode="tel" placeholder="06 12 34 56 78"')}
     {champ("email", "E-mail", "email", "email", ' inputmode="email"', facult="facultatif, pour recevoir le devis")}
     <fieldset class="sous-groupe"><legend>Quand préférez-vous être rappelé ?</legend><div class="choix-grille choix-trois">{creneaux}</div></fieldset>
-    <label class="accord"><input type="checkbox" name="accord" required aria-describedby="e-accord"><span>J'accepte que mes coordonnées servent uniquement à traiter ma demande de devis. <a href="confidentialite.html">Politique de confidentialité</a></span></label>
-    <p class="erreur" id="e-accord" data-erreur="accord" hidden></p>
     <div class="piege" aria-hidden="true"><label for="{id_}-site_web">Ne pas remplir ce champ</label><input id="{id_}-site_web" name="site_web" type="text" tabindex="-1" autocomplete="off"></div>
     <div class="etape-boutons"><button class="bouton bouton-retour" type="button" data-retour="1">Retour</button><button class="bouton bouton-devis" type="submit" disabled>Envoyer ma demande</button></div>
-    <p class="secondaire">Rappel sous 24 h ouvrées. Vos données ne sont ni revendues ni utilisées pour de la publicité.</p>
+    <p class="secondaire">Rappel sous 24 h ouvrées. Vos coordonnées servent uniquement à traiter votre demande de devis : elles ne sont ni revendues ni utilisées pour de la publicité. <a href="confidentialite.html">Vos données et vos droits</a>.</p>
     <p class="form-message" role="alert" hidden></p>
   </fieldset>
   <noscript><p class="secondaire">Le formulaire a besoin de JavaScript. Appelez le <a href="{TEL_LIEN}">{TEL}</a> ou écrivez à <a href="mailto:{E(SITE["email"])}">{E(SITE["email"])}</a>.</p></noscript>
@@ -442,7 +473,7 @@ def accueil():
     preuves = "".join(f"<li>{COCHE_SVG}<span>{E(p)}</span></li>" for p in C.PREUVES)
     reals = "".join(carte_realisation(r) for r in C.REALISATIONS[:4])
     aa = C.AVANT_APRES
-    corps = f"""<section class="hero"><div class="conteneur hero-grille">
+    corps = f"""<section class="hero hero-accueil"><div class="conteneur hero-grille">
   <div class="hero-texte">
     <div class="hero-in">
       <h1>{E(h["h1"])}</h1>
@@ -453,7 +484,7 @@ def accueil():
       <p class="sous-boutons">{E(h["sous_boutons"])}</p>
     </div>
   </div>
-  <div class="hero-visuel">{photo(h["photo"], "hero-photo")}<div class="etiquette-photo"><strong>{E(h["etiquette"][0])}</strong><span>{E(h["etiquette"][1])}</span></div></div>
+  <div class="hero-visuel">{photo(h["photo"], "hero-photo", prioritaire=True)}<div class="etiquette-photo"><strong>{E(h["etiquette"][0])}</strong><span>{E(h["etiquette"][1])}</span></div></div>
 </div></section>
 
 <section class="preuves fond-lin"><div class="conteneur preuves-grille">
@@ -525,7 +556,7 @@ def page_service(s):
     </div>
     <div class="actions">{bouton_appel(classe="bouton-grand")}<a class="bouton bouton-devis bouton-grand" href="devis.html?projet={s["id"]}">{E(d["bouton"])}</a></div>
   </div>
-  <div class="hero-visuel">{photo(d["photo"], "photo-service")}</div>
+  <div class="hero-visuel">{photo(d["photo"], "photo-service", prioritaire=True)}</div>
 </div></section>
 
 <section class="section fond-pierre"><div class="conteneur deux-parts">
@@ -573,7 +604,7 @@ def page_realisations():
     fil = [("Accueil", "index.html"), ("Réalisations", "")]
     lis = "".join(carte_realisation(r, "h2") for r in C.REALISATIONS)
     corps = tete_page(fil, "Nos réalisations à Lyon",
-                      "Quelques chantiers types, avec leur surface et leur durée. Site de démonstration : exemples fictifs, illustrations à remplacer par de vraies photos.") + f"""
+                      "Quelques chantiers types, avec leur surface et leur durée. Site de démonstration : exemples fictifs, photos d'illustration.") + f"""
 <section class="section section-sans-haut"><div class="conteneur"><ul class="realisations-page">{lis}</ul></div></section>
 <section class="section section-sans-haut section-aa"><div class="conteneur aa-section">
   <div class="aa-texte"><h2>{E(C.AVANT_APRES["titre"])}</h2><p>{E(C.AVANT_APRES["texte"])}</p></div>
@@ -756,6 +787,7 @@ if __name__ == "__main__":
     for f in ETAPES:
         f()
     controles()
+    telecharger_photos()
     for fichier, doc in SORTIES.items():
         (RACINE / fichier).write_text(doc, encoding="utf-8")
     sitemap_robots()

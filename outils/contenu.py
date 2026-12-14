@@ -277,7 +277,7 @@ MENTIONS = [
     ("Éditeur", ["Atelier Garnier Rénovation, 12 rue des Tanneurs, 69007 Lyon (adresse fictive). Téléphone : {tel} (numéro fictif). E-mail : {email}. SIRET {siret}. Forme juridique, immatriculation (RNE ou RCS) et numéro de TVA intracommunautaire : [À COMPLÉTER]. Responsable de la publication : [À COMPLÉTER : prénom et nom]. Site de démonstration : l'entreprise, les chiffres et les avis sont fictifs."]),
     ("Hébergeur", ["Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis. Téléphone : [À COMPLÉTER : à reprendre sur la page légale de Vercel]."]),
     ("Assurance et médiation", ["Assurance décennale : {decennale}. Médiateur de la consommation : [À COMPLÉTER : nom, adresse postale et site internet]. Aucune assurance ni aucun médiateur n'est cité ici tant qu'il n'est pas réel."]),
-    ("Illustrations et polices", ["Illustrations : dessins de la maquette, à remplacer par de vraies photos de chantiers. Polices Barlow Semi Condensed et Source Sans 3 : licence SIL Open Font License, servies depuis ce site."]),
+    ("Illustrations et polices", ["Photos d'illustration : Unsplash (licence Unsplash), servies depuis ce site ; ce ne sont pas des chantiers de l'entreprise. Dessins avant/après et carte : maquette du site. Polices Barlow Semi Condensed et Source Sans 3 : licence SIL Open Font License, servies depuis ce site."]),
     ("Données personnelles", ["Voir la politique de confidentialité et la page sur les cookies."]),
 ]
 
@@ -285,11 +285,11 @@ CONFIDENTIALITE = [
     ("Responsable du traitement", ["Atelier Garnier Rénovation, 12 rue des Tanneurs, 69007 Lyon, {email}. Site de démonstration : l'entreprise est fictive."]),
     ("Données du formulaire de devis", [
         "Nous recevons le type de projet, la commune, et, si vous les donnez, la surface, l'étage, le délai souhaité et la description du projet, puis votre nom, votre téléphone, votre créneau de rappel et, si vous le donnez, votre e-mail. N'y indiquez pas d'informations sur votre santé.",
-        "Finalité : vous rappeler, organiser la visite et établir le devis que vous demandez. Base légale : les mesures précontractuelles prises à votre demande (article 6.1.b du RGPD). Vos données ne servent à aucune prospection.",
+        "Finalité : vous rappeler, organiser la visite et établir le devis que vous demandez. Base légale : les mesures précontractuelles prises à votre demande (article 6.1.b du RGPD) ; aucune case à cocher n'est donc nécessaire. Vos données ne servent à aucune prospection.",
         "Durée : 12 mois après notre dernier échange si aucun chantier ne suit. Si un chantier suit, pendant la durée du contrat, puis le devis et la facture sont archivés 10 ans, comme l'exige la loi comptable.",
         "Destinataires : Atelier Garnier Rénovation uniquement. Le formulaire transite par un service d'envoi de formulaires : [À COMPLÉTER : nom, pays d'hébergement et contrat de sous-traitance]. Sur ce site de démonstration, rien n'est envoyé. Vos données ne sont ni vendues ni louées."]),
     ("Hébergement et journaux techniques", ["Le site est hébergé par Vercel Inc. (États-Unis). Comme tout hébergeur, Vercel enregistre l'adresse IP et le navigateur des visiteurs dans des journaux techniques, pour faire fonctionner et protéger le site. Base légale : notre intérêt légitime à assurer la sécurité du site. Ce transfert hors de l'Union européenne s'appuie sur les garanties prévues par le RGPD : Data Privacy Framework ou clauses contractuelles types [À VÉRIFIER dans le contrat de Vercel]."]),
-    ("Cookies", ["Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Les polices sont servies par le site lui-même : aucune autre entreprise ne reçoit votre adresse IP quand vous lisez nos pages."]),
+    ("Cookies", ["Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Les polices et les photos sont servies par le site lui-même : aucune autre entreprise ne reçoit votre adresse IP quand vous lisez nos pages."]),
     ("Vos droits", ["Vous pouvez accéder à vos données, les corriger, les faire effacer, en limiter l'usage, vous opposer à leur traitement et en demander une copie. Écrivez à {email} : nous répondons sous un mois. Vous pouvez aussi saisir la CNIL (cnil.fr, 3 place de Fontenoy, 75007 Paris)."]),
     ("Sécurité", ["Le site est servi uniquement en HTTPS, avec des en-têtes de sécurité qui limitent les scripts autorisés. En cas de fuite de données, nous prévenons la CNIL sous 72 heures et, si le risque est élevé, les personnes concernées."]),
     ("Mise à jour", ["Politique mise à jour le 14 décembre 2026."]),
@@ -297,7 +297,7 @@ CONFIDENTIALITE = [
 
 COOKIES = [
     ("Aucun cookie", ["Ce site ne dépose aucun cookie, ni de mesure d'audience, ni de publicité, ni de réseau social. Il n'y a donc rien à accepter ni à refuser, et aucun bandeau ne vous le demande."]),
-    ("Ressources externes", ["Les polices et les illustrations sont servies par le site lui-même. Les liens d'appel n'envoient rien avant que vous les touchiez."]),
+    ("Ressources externes", ["Les polices et les photos sont servies par le site lui-même. Les liens d'appel n'envoient rien avant que vous les touchiez."]),
     ("Si cela change", ["Si un outil déposant des cookies est ajouté un jour, cette page sera mise à jour et votre accord vous sera demandé avant tout dépôt, avec la possibilité de refuser aussi simplement que d'accepter."]),
 ]
 
@@ -314,3 +314,28 @@ CGV = [
     ("Réclamations et litiges", ["Pour toute réclamation, écrivez à {email} ou au 12 rue des Tanneurs, 69007 Lyon ; nous répondons sous 15 jours.",
                                  "Si aucune solution n'est trouvée, vous pouvez recourir gratuitement au médiateur de la consommation : [À COMPLÉTER : nom, adresse postale et site internet du médiateur]. Les présentes conditions sont soumises au droit français."]),
 ]
+
+# ---------- Photos d'illustration (Unsplash, licence gratuite) ----------
+# Clé : texte de la case photo de la maquette. Valeur : (identifiant Unsplash, texte alternatif).
+# Photos d'illustration, pas des chantiers de l'entreprise (démonstration).
+PHOTOS = {
+    "Photo : séjour rénové, parquet chêne": ("photo-1649083048337-4aeb6dda80bb", "Séjour lumineux ouvert sur la cuisine, parquet clair"),
+    "Photo : salle de bains": ("photo-1631048499052-e6d9f305d2c0", "Salle de bains rénovée, meuble en bois clair et miroir ovale"),
+    "Photo : cuisine": ("photo-1628797285815-453c1d0d21e3", "Cuisine avec îlot en bois et faïence blanche"),
+    "Photo : parquet et peinture": ("photo-1630699376289-b62375a35505", "Pièce repeinte en blanc avec un sol neuf"),
+    "Photo : tableau électrique": ("photo-1576446470246-499c738d1c8e", "Tableau électrique neuf avec ses disjoncteurs"),
+    "Photo : cloison en plâtre": ("photo-1768321914149-5a6428ec2f82", "Ossatures métalliques de nouvelles cloisons en cours de pose"),
+    "Photo : appartement rénové": ("photo-1666871525829-a71efce76005", "Séjour rénové avec parquet, canapé et bibliothèque"),
+    "Photo : salle de bains terminée": ("photo-1696987007764-7f8b85dd3033", "Salle de bains avec douche à l'italienne et double vasque"),
+    "Photo : cuisine terminée": ("photo-1628745277862-bc0b2d68c50c", "Grande cuisine blanche avec îlot et suspensions"),
+    "Photo : séjour repeint, parquet chêne": ("photo-1693985120993-e9b203ce7631", "Mur blanc repeint au rouleau"),
+    "Photo : tableau électrique neuf": ("photo-1544724569-5f546fd6f2b5", "Rangées de disjoncteurs dans un tableau électrique"),
+    "Photo : nouvelle chambre, cloison isolée": ("photo-1630699144867-37acec97df5a", "Pièce vide aux murs blancs, prête à être aménagée"),
+    "Photo : douche, Lyon 6e": ("photo-1584622650111-993a426fbf0a", "Douche vitrée et meuble vasque dans une salle de bains blanche"),
+    "Photo : cuisine ouverte": ("photo-1484154218962-a197022b5858", "Cuisine blanche ouverte avec tabourets de bar"),
+    "Photo : T3, Lyon 3e": ("photo-1697462247996-51fdc8a1fe0a", "Séjour et salle à manger d'un appartement rénové vus d'en haut"),
+    "Photo : tableau électrique, Lyon 4e": ("photo-1758101755915-462eddc23f57", "Électricien vérifiant un tableau électrique"),
+    "Photo : chambre créée, Villeurbanne": ("photo-1615874959474-d609969a20ed", "Chambre aux murs vert pâle avec plantes et cadres"),
+    "Photo : salle d'eau, Bron": ("photo-1771681278369-e2a5480b8c29", "Salle d'eau claire avec miroir rond et plante"),
+    "Photo : cuisine, Écully": ("photo-1648475236583-2e25a6cbf3bd", "Cuisine ouverte sur un séjour lumineux"),
+}
