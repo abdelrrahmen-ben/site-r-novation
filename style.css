@@ -167,8 +167,8 @@ a[href^="tel:"]{white-space:nowrap}
 .nav a{position:relative;padding:6px 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--cuivre);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--sortie)}
 .nav a[aria-current="page"]::after{transform:scaleX(1)}
-.bouton-menu{display:inline-flex;align-items:center;gap:8px;min-width:var(--cible);height:var(--cible);padding:0 12px;border-radius:var(--rayon-m);border:1px solid var(--lin);background:transparent;color:var(--chaux);font-weight:600;font-size:.9375rem;cursor:pointer}
-.bouton-menu .icone{width:18px;height:18px}
+.bouton-menu{display:inline-flex;align-items:center;justify-content:center;width:var(--cible);height:var(--cible);padding:0;border-radius:var(--rayon-m);border:1px solid var(--lin);background:transparent;color:var(--chaux);font-weight:600;font-size:.9375rem;cursor:pointer}
+.bouton-menu .icone{width:22px;height:22px}
 .entete .bouton-appel{min-height:var(--bouton-entete);padding:0 18px;border-radius:var(--rayon-m);font-size:1rem;gap:8px}
 .entete .bouton-appel .icone{width:18px;height:18px}
 /* Panneau du menu (téléphone et tablette) : absent tant qu'il est fermé */

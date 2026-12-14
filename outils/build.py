@@ -143,7 +143,7 @@ def entete(courant):
     <a class="bouton bouton-contour" href="devis.html">Devis gratuit</a>
     <a class="bouton bouton-appel appel" href="{TEL_LIEN}">{TEL_SVG}{TEL}</a>
   </div>
-  <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="panneau">{MENU_SVG}Menu</button>
+  <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="panneau" aria-label="Ouvrir le menu">{MENU_SVG}</button>
 </div></header>
 <div class="panneau" id="panneau" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="panneau-haut"><span class="logo-nom">{E(SITE["nomCourt"])}</span><button class="bouton-fermer" type="button">Fermer</button></div>
