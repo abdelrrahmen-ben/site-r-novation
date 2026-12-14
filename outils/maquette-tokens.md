@@ -12,3 +12,4 @@ Mise en page tél. : services, réalisations et avis en rail horizontal (cartes 
 Changement client (14/12/2026) : vert sapin → anthracite #2E2A27 (survol #1C1917), jaune signal → cuivre #D8915F (survol #C9804E). Variables --marque et --cuivre.
 Mouvement ajouté à la demande du client (14/12/2026) : en-tête qui s'efface et revient, soulignement de navigation, reflet et sonnerie au survol des boutons, flèche des liens, zoom doux des photos, apparitions au défilement (une fois, cascade 70 ms), menu en cascade, transition de page, indice du curseur avant/après. Formulaire jamais animé à l'apparition.
 Changement client (14/12/2026, 2) : site tout clair. Fonds : chaux #F7F4EE, pierre #ECE5DA, sable #F1E4D1, blanc (en-tête). Accent texte #8E4B22, appel cuivre #D8915F, texte #2A2420, secondaire #5E5650.
+Palette finale (14/12/2026) : 21 « Ciel et abricot » ; voir outils/NOTES.md.

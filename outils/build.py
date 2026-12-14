@@ -64,7 +64,7 @@ def service(id_):
 
 
 # Couleurs hors CSS par nature : theme-color et icône d'onglet (même palette que :root de style.css).
-COULEUR_MARQUE, COULEUR_CUIVRE, COULEUR_ENTETE = "#8E4B22", "#D8915F", "#F7EFE3"
+COULEUR_MARQUE, COULEUR_CUIVRE, COULEUR_ENTETE = "#2F5F86", "#ECB27E", "#F9F6F1"
 
 # ---------- Icônes (maquette) ----------
 def icone(trace, classe="icone"):

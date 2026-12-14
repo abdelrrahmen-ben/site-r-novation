@@ -9,23 +9,24 @@
 
 :root{
   /* ===== Couleurs (planche « Design tokens » de la maquette) ===== */
-  /* Site entièrement clair (demande du client, 14/12/2026) : aucun fond foncé, pas de bleu. */
-  --chaux:#F1E8DA;          /* fond des pages, beige clair ; texte 12,6 */
-  --pierre:#E7DBC9;          /* cartes, avis, pied de page, bloc pros ; texte 11,2 */
-  --pierre-foncee:#D9CAB4;          /* case photo dans une carte pierre */
-  --lin:#ECD9BE;          /* sable : bande de preuves, déroulé, choix sélectionné ; texte 11,1 */
-  --marque:#8E4B22;         /* brun cuivré, en texte seulement : liens, chiffres, coches, étoiles, contour du bouton devis ; 6,0 sur chaux, 5,3 sur sable */
-  --marque-fonce:#743C1A;   /* survol des liens et du bouton devis */
-  --marque-pale:#E9D3BB;          /* fond du bouton devis au survol */
-  --cuivre:#D8915F;         /* fond du bouton d'appel (texte 5,9) ; jamais de texte cuivre */
-  --cuivre-fonce:#C9804E;   /* survol du bouton d'appel : texte 4,9 */
-  --ardoise:#2A2420;        /* texte principal (brun très foncé, jamais en fond) */
-  --zinc:#5A524B;          /* texte secondaire : 6,3 sur chaux, 5,6 sur pierre et sable */
-  --filet:#857C73;          /* bord des champs et des choix (3,4 sur chaux, 3,6 sur crème), jamais de texte */
-  --joint:#DDD5C9;          /* séparateurs, bord des cartes blanches, bord de l'en-tête */
-  --trait-pierre:#C9BFB0;   /* séparateurs sur fond pierre */
-  --trait-pied:#D4CABB;     /* séparateur du pied de page */
-  --blanc:#F7EFE3;          /* crème : en-tête, formulaire, champs, cartes claires (aucun blanc pur sur le site) */
+  /* Palette 21 « Ciel et abricot » (choix du client, 14/12/2026) : base beige, bleu ciel, bouton abricot.
+     Aucun fond foncé, aucun blanc pur. Contrastes AA vérifiés. */
+  --chaux:#F2EEE7;          /* fond des pages, beige clair ; texte 13,2 */
+  --pierre:#E7F1F6;         /* bleu très pâle : cartes, avis, pied de page, bloc pros ; texte 13,4 */
+  --pierre-foncee:#D0DEE8;  /* case photo dans une carte bleu pâle */
+  --lin:#D9E6EF;            /* bleu ciel : bande de preuves, déroulé, choix sélectionné ; texte 12,0 */
+  --marque:#2F5F86;         /* bleu soutenu, en texte seulement : liens, chiffres, coches, étoiles, contour du bouton devis ; 5,9 sur beige, 5,3 sur ciel */
+  --marque-fonce:#244B6B;   /* survol des liens et du bouton devis */
+  --marque-pale:#E3EDF4;    /* fond du bouton devis au survol */
+  --abricot:#ECB27E;        /* fond du bouton d'appel (texte 8,2) ; jamais de texte abricot */
+  --abricot-fonce:#E09E66;  /* survol du bouton d'appel : texte 6,8 */
+  --ardoise:#2A2420;        /* texte principal (jamais en fond) */
+  --zinc:#55504B;           /* texte secondaire : 6,9 sur beige, 6,3 sur ciel */
+  --filet:#837C75;          /* bord des champs et des choix (3,6 sur beige, 3,8 sur crème), jamais de texte */
+  --joint:#DDD8CF;          /* séparateurs, bord des cartes crème, bord de l'en-tête */
+  --trait-pierre:#C3D3DF;   /* séparateurs sur fond bleu pâle */
+  --trait-pied:#C9D7E1;     /* séparateur du pied de page */
+  --blanc:#F9F6F1;          /* crème : en-tête, formulaire, champs, cartes claires (aucun blanc pur) */
   --erreur:#A3221A;         /* messages d'erreur : 6,6 sur chaux */
   --voile-clair:var(--marque-pale); /* survol des boutons contour */
 
@@ -120,7 +121,7 @@ a[href^="tel:"]{white-space:nowrap}
   transition:transform var(--appui) ease-out,background-color var(--survol) ease-out}
 .bouton:active,.leve:active{transform:scale(var(--enfonce))}
 .bouton .icone{width:20px;height:20px;flex:none}
-.bouton-appel{background:var(--cuivre);color:var(--ardoise)}
+.bouton-appel{background:var(--abricot);color:var(--ardoise)}
 .bouton-devis{background:var(--blanc);color:var(--marque);border:2px solid var(--marque)}
 .bouton-clair{background:var(--chaux);color:var(--ardoise)}
 .bouton-retour{background:var(--blanc);color:var(--ardoise);border:1px solid var(--filet)}
@@ -129,13 +130,13 @@ a[href^="tel:"]{white-space:nowrap}
 .bouton[disabled]{opacity:.6;cursor:not-allowed}
 .actions{display:flex;flex-direction:column;gap:10px}
 .lien-bouton{background:none;border:0;padding:0;min-height:var(--cible);color:var(--marque);font-weight:600;text-decoration:underline;cursor:pointer}
-/* Halo cuivre du bouton d'appel : 4 s en boucle, après 2 s, seulement en haut de l'accueil */
+/* Halo abricot du bouton d'appel : 4 s en boucle, après 2 s, seulement en haut de l'accueil */
 .appel{position:relative}
-.appel::after{content:"";position:absolute;inset:-4px;border-radius:var(--rayon-xl);box-shadow:0 0 0 3px var(--cuivre);opacity:0;pointer-events:none}
+.appel::after{content:"";position:absolute;inset:-4px;border-radius:var(--rayon-xl);box-shadow:0 0 0 3px var(--abricot);opacity:0;pointer-events:none}
 .js-anime .hero-accueil .appel::after{animation:pulsation 4s ease-out 2s infinite}
 @keyframes pulsation{0%{opacity:0}15%{opacity:.7}45%{opacity:0}100%{opacity:0}}
 @media (hover:hover) and (pointer:fine){
-  .bouton-appel:hover{background:var(--cuivre-fonce)}
+  .bouton-appel:hover{background:var(--abricot-fonce)}
   .bouton-devis:hover{background:var(--marque-pale);color:var(--marque-fonce);border-color:var(--marque-fonce)}
   .bouton-contour:hover{background:var(--voile-clair)}
   .bouton-retour:hover,.bouton-clair:hover{background:var(--pierre)}
@@ -411,7 +412,7 @@ svg.plan{width:100%;height:auto;background:var(--lin);border-radius:var(--rayon-
 .formule-prix{font-weight:700;font-size:1.125rem}
 .formule p{font-size:var(--t-base);color:var(--zinc)}
 .formule-1{background:var(--blanc);border:1px solid var(--joint)}
-.formule-2{background:var(--lin);color:var(--ardoise);border:2px solid var(--cuivre);border-radius:var(--rayon-2xl)}
+.formule-2{background:var(--lin);color:var(--ardoise);border:2px solid var(--abricot);border-radius:var(--rayon-2xl)}
 .formule-2 p,.formule-etiquette{color:var(--zinc);font-size:var(--t-secondaire)}
 .formule-2 h3{font-size:calc(var(--t3) + 4px)}
 .formule-3{border:2px solid var(--marque)}
