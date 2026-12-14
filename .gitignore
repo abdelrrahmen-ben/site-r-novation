@@ -1,0 +1,7 @@
+.DS_Store
+captures/
+node_modules/
+maquette/
+.env*
+archive/
+SECURITE-CONFORMITE.md
