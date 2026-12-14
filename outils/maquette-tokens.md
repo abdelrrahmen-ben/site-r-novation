@@ -8,3 +8,6 @@ Ombres (ardoise) : étiquette 0 8px 20px -10px .35 · barre 0 -8px 20px -14px .4
 Boutons : appel 56 px (tél. 54, barre 52) jaune + texte ardoise ; devis vert + blanc ; contour 46 px (en-tête) bord #D5E1E8.
 Mouvement : arrivée du hero translateY 14 px + opacité, 600 ms cubic-bezier(.2,.7,.2,1), +120 ms boutons · halo jaune 4 s en boucle après 2 s · compteurs 1,4 s ease-out cubique · survol carte -2 px 180 ms (souris seulement) · appui scale(.97) 120 ms · avant/après sans inertie · reduced-motion : tout coupé. 3 animations max, rien au défilement.
 Mise en page tél. : services, réalisations et avis en rail horizontal (cartes 272 / 220-290 / 300 px) avec compteur « 1 / 6 » ; barre d'appel fixe en bas (appel 1,5 fr + Devis 1 fr) ; en-tête avec bouton « Menu ».
+
+Changement client (14/12/2026) : vert sapin → anthracite #2E2A27 (survol #1C1917), jaune signal → cuivre #D8915F (survol #C9804E). Variables --marque et --cuivre.
+Mouvement ajouté à la demande du client (14/12/2026) : en-tête qui s'efface et revient, soulignement de navigation, reflet et sonnerie au survol des boutons, flèche des liens, zoom doux des photos, apparitions au défilement (une fois, cascade 70 ms), menu en cascade, transition de page, indice du curseur avant/après. Formulaire jamais animé à l'apparition.

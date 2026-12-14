@@ -21,3 +21,7 @@ Choix faits sans question pendant la construction (la solution la plus simple à
 2. Vraies photos d'illustration à la place des cases grises (voir plus haut).
 3. Halo jaune du bouton d'appel seulement en haut de l'accueil (plus dans l'en-tête, la barre du téléphone ni les bandeaux).
 4. Étoiles des avis aussi sur ordinateur.
+
+## Demande du client (14/12/2026) : couleurs et mouvement
+- Palette : vert sapin → anthracite chaud #2E2A27, jaune → cuivre #D8915F (choix du client parmi 4 palettes ; contrastes AA vérifiés). Variables `--marque` et `--cuivre` dans style.css.
+- Plus de mouvement, sobre : la règle de la maquette « rien au défilement » est levée à la demande du client. Ajouts : en-tête qui s'efface et revient, soulignement animé du menu, reflet et sonnerie au survol des boutons, flèche des liens, zoom doux des photos, apparitions au défilement, menu en cascade, transition entre pages, indice du curseur avant/après. Le formulaire n'est jamais animé à l'apparition ; « moins de mouvement » coupe tout.

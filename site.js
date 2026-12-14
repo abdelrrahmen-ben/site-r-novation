@@ -270,9 +270,105 @@ function devis() {
   });
 }
 
+/* ---------- enteteDefile ----------
+   L'en-tête reste en haut de l'écran : il s'efface quand on descend la page et revient dès qu'on remonte.
+   Une ombre légère apparaît dès que la page a défilé. */
+function enteteDefile() {
+  const entete = document.querySelector(".entete");
+  if (!entete) return;
+  let avant = scrollY, attente = false;
+  const maj = () => {
+    attente = false;
+    const y = scrollY, ecart = y - avant;
+    entete.classList.toggle("defile", y > 8);
+    const occupe = document.documentElement.classList.contains("menu-ouvert") || entete.contains(document.activeElement);
+    if (y < 160 || ecart < -6 || occupe) entete.classList.remove("cachee");
+    else if (ecart > 6) entete.classList.add("cachee");
+    if (Math.abs(ecart) > 6) avant = y;
+  };
+  addEventListener("scroll", () => { if (!attente) { attente = true; requestAnimationFrame(maj); } }, { passive: true });
+  maj();
+}
+
+/* ---------- apparitions ----------
+   Titres, cartes et blocs montent doucement en se dévoilant, une seule fois, quand ils arrivent à l'écran.
+   Une liste fait un seul effet, en cascade de 70 ms. Rien n'est caché : sans JavaScript ou avec « moins de mouvement »,
+   tout est visible d'emblée. Ce qui est déjà à l'écran au chargement, et ce qu'on a dépassé, s'affiche tout de suite.
+   Le formulaire de devis n'est jamais animé. */
+function apparitions() {
+  if (!anime || !("IntersectionObserver" in window)) return;
+  const listes = ".cartes-services, .realisations, .realisations-page, .avis-liste, .avis-page, .deroule, .formules, .comprend, .chiffres, .preuves-liste, .zones-groupes, .tarifs";
+  const blocs = ".tete-section, .section h2, .tete-page h1, .tete-page .chapo, .aa, .chantier-media, .chantier-texte p, .faq, .plan-grand, .plan-petit, .pros, .devis-texte, .bandeau-appel .conteneur > div, .texte-long > *";
+  const dehors = (el) => el.closest(".hero, .devis-boite, .panneau, .entete") !== null;
+  const groupes = [];
+  document.querySelectorAll(listes).forEach((liste) => {
+    if (dehors(liste) || liste.getBoundingClientRect().top < innerHeight) return;
+    [...liste.children].forEach((enfant, i) => {
+      enfant.classList.add("a-reveler");
+      enfant.style.setProperty("--delai", Math.min(i, 6) * 70 + "ms");
+    });
+    groupes.push(liste);
+  });
+  document.querySelectorAll(blocs).forEach((el) => {
+    if (dehors(el) || el.closest(".a-reveler") || el.querySelector(".a-reveler") || el.getBoundingClientRect().top < innerHeight) return;
+    el.classList.add("a-reveler");
+    groupes.push(el);
+  });
+  const montrer = (cible) => {
+    voir.unobserve(cible);
+    (cible.classList.contains("a-reveler") ? [cible] : [...cible.children]).forEach((x) => x.classList.add("revele"));
+  };
+  const voir = new IntersectionObserver((entrees) => entrees.forEach((e) => { if (e.isIntersecting) montrer(e.target); }),
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  groupes.forEach((g) => voir.observe(g));
+  // sécurité : ce qu'on a dépassé (lien vers #devis, défilement rapide) ou le bas de page s'affichent aussitôt
+  let attente = false;
+  addEventListener("scroll", () => {
+    if (attente) return;
+    attente = true;
+    requestAnimationFrame(() => {
+      attente = false;
+      const bas = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      groupes.forEach((g) => { if (bas || g.getBoundingClientRect().bottom < 0) montrer(g); });
+    });
+  }, { passive: true });
+}
+
+/* ---------- indiceAvantApres ----------
+   Quand le comparateur arrive à l'écran, le curseur esquisse un aller-retour pour montrer qu'il se déplace.
+   Une seule fois, et pas si le visiteur l'a déjà touché. */
+function indiceAvantApres() {
+  if (!anime || !("IntersectionObserver" in window)) return;
+  document.querySelectorAll(".aa-cadre").forEach((cadre) => {
+    const curseur = cadre.querySelector("input[type=range]");
+    let touche = false;
+    curseur.addEventListener("input", () => { touche = true; }, { once: true });
+    const voir = new IntersectionObserver((entrees) => {
+      if (!entrees[0].isIntersecting) return;
+      voir.disconnect();
+      setTimeout(() => {
+        if (touche) return;
+        const debut = performance.now();
+        (function pas(t) {
+          if (touche) return;
+          const k = Math.min(1, (t - debut) / 1400);
+          const v = 50 - 14 * Math.sin(k * Math.PI) * (1 - k * 0.3);   // vers la gauche puis retour au milieu
+          curseur.value = k < 1 ? v : 50;
+          cadre.style.setProperty("--pos", curseur.value + "%");
+          if (k < 1) requestAnimationFrame(pas);
+        })(debut);
+      }, 400);
+    }, { threshold: 0.6 });
+    voir.observe(cadre);
+  });
+}
+
 /* ---------- Lancement ---------- */
 menuMobile();
+enteteDefile();
+apparitions();
 compteurs();
 rails();
 avantApres();
+indiceAvantApres();
 devis();

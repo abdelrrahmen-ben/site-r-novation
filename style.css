@@ -12,11 +12,11 @@
   --chaux:#F5F5F2;          /* fond des pages ; ardoise dessus 13,0 */
   --pierre:#E3E0D8;         /* cartes, avis ; ardoise 10,8 */
   --pierre-foncee:#D1CDC3;  /* case photo dans une carte pierre */
-  --lin:#D5E1E8;            /* bande de preuves, choix sélectionné, texte clair sur sapin (7,5) */
-  --sapin:#1F4A3C;          /* marque, en-tête, déroulé, bouton devis ; blanc dessus 9,99 */
-  --sapin-fonce:#163A2F;    /* survol du bouton devis */
-  --jaune:#F2C318;          /* bouton d'appel, numéros d'étapes sur sapin ; jamais de texte jaune sur fond clair */
-  --jaune-fonce:#DDB000;    /* survol du bouton d'appel */
+  --lin:#D5E1E8;            /* bande de preuves, choix sélectionné, texte clair sur anthracite (10,7) */
+  --marque:#2E2A27;         /* anthracite chaud : en-tête, déroulé, bouton devis, liens ; blanc dessus 14,2, sur chaux 13,0 */
+  --marque-fonce:#1C1917;   /* survol du bouton devis */
+  --cuivre:#D8915F;         /* bouton d'appel (texte ardoise 5,5), numéros d'étapes sur anthracite (5,5) ; jamais de texte cuivre sur fond clair */
+  --cuivre-fonce:#C9804E;   /* survol du bouton d'appel : texte ardoise 4,5 */
   --ardoise:#222C33;        /* texte, bloc pros, pied de page */
   --zinc:#505B61;           /* texte secondaire : 6,4 sur chaux, 5,3 sur pierre, 5,2 sur lin */
   --filet:#858D91;          /* bord des champs et des choix (3,1 sur chaux), jamais de texte */
@@ -32,7 +32,7 @@
   --ombre-barre:0 -8px 20px -14px rgba(34,44,51,.4);
   --ombre-form:0 18px 40px -28px rgba(34,44,51,.5);
   --ombre-poignee:0 6px 18px -6px rgba(34,44,51,.45);
-  --anneau-focus:3px solid var(--sapin);
+  --anneau-focus:3px solid var(--marque);
 
   /* ===== Polices ===== */
   --police-titre:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
@@ -68,6 +68,10 @@
   /* ===== Mouvement ===== */
   --courbe:cubic-bezier(.2,.7,.2,1);
   --survol:180ms; --appui:120ms; --leve:-2px; --enfonce:.97;
+  --sortie:cubic-bezier(.22,1,.36,1);   /* départ vif, arrivée douce : apparitions, menu, en-tête */
+  --duree-revele:.7s; --decalage:70ms; --montee:18px; --zoom-photo:1.04; --duree-photo:.7s;
+  --ombre-survol:0 10px 22px -12px rgba(34,44,51,.55);   /* sous un bouton survolé */
+  --ombre-entete:0 10px 28px -18px rgba(28,25,23,.7);    /* sous l'en-tête quand la page défile */
 }
 @media (min-width:48rem){
   :root{--marge:40px; --t1:2.75rem; --t2:2.25rem; --t2-petit:1.75rem; --t3:1.5rem; --t-chiffre:2.75rem; --t-numero:2.5rem;
@@ -88,11 +92,11 @@ h2{font-size:var(--t2);line-height:var(--interligne-titre)}
 h3{font-size:var(--t3);line-height:1.12}
 p,ul,ol,dl,figure,blockquote{margin:0}
 ul,ol{padding:0;list-style:none}
-a{color:var(--sapin)}
+a{color:var(--marque)}
 img,svg{display:block;max-width:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:var(--anneau-focus);outline-offset:3px}
-.fond-sapin :focus-visible,.fond-ardoise :focus-visible,.entete :focus-visible,.pied :focus-visible,.barre-utile :focus-visible{outline-color:var(--jaune)}
+.fond-marque :focus-visible,.fond-ardoise :focus-visible,.entete :focus-visible,.pied :focus-visible,.barre-utile :focus-visible{outline-color:var(--cuivre)}
 .conteneur{max-width:var(--largeur-max);margin:0 auto;padding:0 var(--marge)}
 .evitement{position:absolute;left:8px;top:-60px;z-index:30;background:var(--ardoise);color:var(--chaux);padding:10px 16px;border-radius:var(--rayon-m)}
 .evitement:focus{top:8px}
@@ -102,9 +106,10 @@ main:focus{outline:none}
 a[href^="tel:"]{white-space:nowrap}
 .secondaire{font-size:var(--t-secondaire);color:var(--zinc)}
 .lien-fort{font-weight:600}
+.lien-fort::after{content:"→";display:inline-block;margin-left:6px;transition:transform var(--survol) var(--sortie);text-decoration:none}
 .fond-lin{background:var(--lin)}
 .fond-pierre{background:var(--pierre)}
-.fond-sapin{background:var(--sapin);color:var(--chaux)}
+.fond-marque{background:var(--marque);color:var(--chaux)}
 .fond-ardoise{background:var(--ardoise);color:var(--chaux)}
 .section{padding:var(--section) 0 var(--section-bas)}
 .section-sans-haut{padding-top:0}
@@ -114,56 +119,67 @@ a[href^="tel:"]{white-space:nowrap}
   transition:transform var(--appui) ease-out,background-color var(--survol) ease-out}
 .bouton:active,.leve:active{transform:scale(var(--enfonce))}
 .bouton .icone{width:20px;height:20px;flex:none}
-.bouton-appel{background:var(--jaune);color:var(--ardoise)}
-.bouton-devis{background:var(--sapin);color:var(--blanc)}
+.bouton-appel{background:var(--cuivre);color:var(--ardoise)}
+.bouton-devis{background:var(--marque);color:var(--blanc)}
 .bouton-clair{background:var(--chaux);color:var(--ardoise)}
 .bouton-retour{background:var(--blanc);color:var(--ardoise);border:1px solid var(--filet)}
 .bouton-contour{background:transparent;color:var(--chaux);border:1px solid var(--lin);min-height:var(--bouton-entete);padding:0 18px;border-radius:var(--rayon-m);font-size:1rem}
 .bouton-grand{min-height:var(--bouton)}
 .bouton[disabled]{opacity:.6;cursor:not-allowed}
 .actions{display:flex;flex-direction:column;gap:10px}
-.lien-bouton{background:none;border:0;padding:0;min-height:var(--cible);color:var(--sapin);font-weight:600;text-decoration:underline;cursor:pointer}
-/* Halo jaune du bouton d'appel : 4 s en boucle, après 2 s, seulement en haut de l'accueil */
+.lien-bouton{background:none;border:0;padding:0;min-height:var(--cible);color:var(--marque);font-weight:600;text-decoration:underline;cursor:pointer}
+/* Halo cuivre du bouton d'appel : 4 s en boucle, après 2 s, seulement en haut de l'accueil */
 .appel{position:relative}
-.appel::after{content:"";position:absolute;inset:-4px;border-radius:var(--rayon-xl);box-shadow:0 0 0 3px var(--jaune);opacity:0;pointer-events:none}
+.appel::after{content:"";position:absolute;inset:-4px;border-radius:var(--rayon-xl);box-shadow:0 0 0 3px var(--cuivre);opacity:0;pointer-events:none}
 .js-anime .hero-accueil .appel::after{animation:pulsation 4s ease-out 2s infinite}
 @keyframes pulsation{0%{opacity:0}15%{opacity:.7}45%{opacity:0}100%{opacity:0}}
 @media (hover:hover) and (pointer:fine){
-  .bouton-appel:hover{background:var(--jaune-fonce)}
-  .bouton-devis:hover{background:var(--sapin-fonce)}
+  .bouton-appel:hover{background:var(--cuivre-fonce)}
+  .bouton-devis:hover{background:var(--marque-fonce)}
   .bouton-contour:hover{background:var(--voile-clair)}
   .bouton-retour:hover,.bouton-clair:hover{background:var(--pierre)}
   .leve{transition:transform var(--survol) ease-out}
   .leve:hover{transform:translateY(var(--leve))}
   a:hover{color:var(--ardoise)}
-  .nav a:hover{color:var(--blanc);text-decoration:underline}
+  .nav a:hover{color:var(--blanc)}
+  .nav a:hover::after{transform:scaleX(1);transform-origin:left}
+  .bouton:hover{transform:translateY(-1px);box-shadow:var(--ombre-survol)}
+  .bouton:hover:active{transform:scale(var(--enfonce));box-shadow:none}
+  .bouton-appel:hover .icone{animation:sonnerie .6s var(--sortie)}
+  .bouton-devis:hover::before{transform:translateX(120%)}
+  .lien-fort:hover::after{transform:translateX(4px)}
+  .leve:hover .photo-img img{transform:scale(var(--zoom-photo))}
 }
 
 /* ---------- Barre utilitaire et en-tête ---------- */
 .barre-utile{display:none;background:var(--ardoise);color:var(--lin);font-size:.875rem}
 .barre-utile .conteneur{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:8px;padding-bottom:8px}
 .barre-utile a{color:var(--chaux)}
-.entete{background:var(--sapin);color:var(--chaux)}
+.entete{background:var(--marque);color:var(--chaux);position:sticky;top:0;z-index:15;transition:transform .4s var(--sortie),box-shadow .3s ease-out}
+.entete.defile{box-shadow:var(--ombre-entete)}
+.entete.cachee{transform:translateY(-100%)}
 .entete .conteneur{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;padding-top:12px;padding-bottom:12px}
 .logo{color:var(--chaux);text-decoration:none;display:flex;flex-direction:column}
 .logo-nom{font-family:var(--police-titre);font-weight:700;font-size:var(--t-logo);line-height:1.1;letter-spacing:.01em}
 .logo-metier{font-size:.8125rem;line-height:1.3;color:var(--lin)}
 .nav,.entete-actions{display:none}
 .nav a{color:var(--chaux);text-decoration:none}
-.nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.nav a{position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--cuivre);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--sortie)}
+.nav a[aria-current="page"]::after{transform:scaleX(1)}
 .bouton-menu{display:inline-flex;align-items:center;gap:8px;min-width:var(--cible);height:var(--cible);padding:0 12px;border-radius:var(--rayon-m);border:1px solid var(--lin);background:transparent;color:var(--chaux);font-weight:600;font-size:.9375rem;cursor:pointer}
 .bouton-menu .icone{width:18px;height:18px}
 .entete .bouton-appel{min-height:var(--bouton-entete);padding:0 18px;border-radius:var(--rayon-m);font-size:1rem;gap:8px}
 .entete .bouton-appel .icone{width:18px;height:18px}
 /* Panneau du menu (téléphone et tablette) : absent tant qu'il est fermé */
-.panneau{position:fixed;inset:0;z-index:20;background:var(--sapin);color:var(--chaux);padding:12px var(--marge) 24px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
+.panneau{position:fixed;inset:0;z-index:20;background:var(--marque);color:var(--chaux);padding:12px var(--marge) 24px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
 .panneau[hidden]{display:none}
 .menu-ouvert{overflow:hidden}
 .panneau-haut{display:flex;justify-content:space-between;align-items:center;min-height:var(--cible)}
 .bouton-fermer{height:var(--cible);padding:0 14px;border-radius:var(--rayon-m);border:1px solid var(--lin);background:transparent;color:var(--chaux);font-weight:600;cursor:pointer}
 .panneau nav{display:flex;flex-direction:column}
 .panneau nav a{color:var(--chaux);text-decoration:none;font-family:var(--police-titre);font-weight:700;font-size:1.5rem;padding:10px 0;border-bottom:1px solid rgba(213,225,232,.25)}
-.panneau nav a[aria-current="page"]{color:var(--jaune)}
+.panneau nav a[aria-current="page"]{color:var(--cuivre)}
 .panneau-actions{display:flex;flex-direction:column;gap:10px}
 .panneau .bouton-devis{background:var(--chaux);color:var(--ardoise)}
 
@@ -192,10 +208,10 @@ a[href^="tel:"]{white-space:nowrap}
 .preuves-grille{display:flex;flex-direction:column;gap:20px}
 .chiffres{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 24px}
 .chiffres > div{display:flex;flex-direction:column;font-size:var(--t-petit)}
-.chiffre{font-family:var(--police-titre);font-weight:700;font-size:var(--t-chiffre);line-height:1;color:var(--sapin);font-variant-numeric:tabular-nums}
+.chiffre{font-family:var(--police-titre);font-weight:700;font-size:var(--t-chiffre);line-height:1;color:var(--marque);font-variant-numeric:tabular-nums}
 .preuves-liste{display:flex;flex-direction:column;gap:8px;font-size:var(--t-secondaire)}
 .preuves-liste li{display:flex;gap:10px;align-items:flex-start}
-.coche{width:20px;height:20px;flex:none;margin-top:2px;color:var(--sapin);stroke-width:2.4}
+.coche{width:20px;height:20px;flex:none;margin-top:2px;color:var(--marque);stroke-width:2.4}
 .preuves-note{font-size:var(--t-mini);color:var(--zinc)}
 
 /* ---------- Têtes de section, rails du téléphone ---------- */
@@ -219,7 +235,7 @@ a[href^="tel:"]{white-space:nowrap}
 .carte-photo .carte-texte{padding-top:14px}
 .carte-blanche{background:var(--blanc);border:1px solid var(--joint)}
 .carte-blanche .carte-vignette{aspect-ratio:16/9;background:var(--lin);border-radius:var(--rayon-m);margin:0 16px 16px;width:auto;font-size:var(--t-mini)}
-.carte-verte{background:var(--sapin);color:var(--chaux)}
+.carte-verte{background:var(--marque);color:var(--chaux)}
 .carte-verte .carte-texte p{color:var(--lin)}
 .carte-verte .carte-texte .carte-prix{color:var(--chaux)}
 .carte-filet{background:var(--chaux);border:2px solid var(--ardoise);border-radius:var(--rayon-s)}
@@ -242,7 +258,7 @@ a[href^="tel:"]{white-space:nowrap}
 .aa-avant{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .aa-trait{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--chaux);pointer-events:none}
 .aa-poignee{position:absolute;top:50%;left:var(--pos);width:30px;height:60px;margin:-30px 0 0 -15px;border-radius:var(--rayon-m);background:var(--chaux);box-shadow:var(--ombre-poignee);display:flex;align-items:center;justify-content:center;gap:5px;pointer-events:none}
-.aa-poignee span{width:2px;height:24px;background:var(--sapin)}
+.aa-poignee span{width:2px;height:24px;background:var(--marque)}
 .aa-etiquette{position:absolute;top:12px;padding:5px 10px;border-radius:var(--rayon-s);font-size:.875rem;font-weight:600;pointer-events:none}
 .aa-etiquette-avant{left:12px;background:var(--ardoise);color:var(--chaux)}
 .aa-etiquette-apres{right:12px;background:var(--chaux);color:var(--ardoise)}
@@ -255,10 +271,10 @@ a[href^="tel:"]{white-space:nowrap}
 .aa-note{color:var(--zinc)}
 
 /* ---------- Déroulé du chantier ---------- */
-.fond-sapin h2{margin-bottom:22px}
+.fond-marque h2{margin-bottom:22px}
 .deroule{display:flex;flex-direction:column}
 .deroule li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding-bottom:18px}
-.etape-numero{font-family:var(--police-titre);font-weight:700;font-size:var(--t-numero);line-height:1;color:var(--jaune)}
+.etape-numero{font-family:var(--police-titre);font-weight:700;font-size:var(--t-numero);line-height:1;color:var(--cuivre)}
 .deroule li div{display:flex;flex-direction:column;gap:2px}
 .deroule strong{font-size:1.0625rem}
 .deroule span:not(.etape-numero){font-size:var(--t-secondaire);color:var(--lin)}
@@ -291,7 +307,7 @@ a[href^="tel:"]{white-space:nowrap}
 .avis-carte blockquote{font-size:var(--t-base);line-height:1.5}
 .avis-carte figcaption{font-size:var(--t-petit);color:var(--zinc);line-height:1.4;margin-top:auto}
 .avis-carte figcaption strong{color:var(--ardoise)}
-.etoiles{width:92px;height:16px;fill:var(--sapin)}
+.etoiles{width:92px;height:16px;fill:var(--marque)}
 .avis-page{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
 .avis-page .avis-carte{background:var(--blanc);border:1px solid var(--joint);height:100%}
 
@@ -328,7 +344,7 @@ svg.plan{width:100%;height:auto;background:var(--lin);border-radius:var(--rayon-
 .progression span{height:6px;border-radius:var(--rayon-xs);background:var(--joint)}
 .progression span:first-child,
 .progression[aria-valuenow="2"] span:nth-child(2),
-.progression[aria-valuenow="3"] span{background:var(--sapin)}
+.progression[aria-valuenow="3"] span{background:var(--marque)}
 .etape{margin:0;padding:0;border:0;min-width:0;display:flex;flex-direction:column;gap:16px}
 .etape[hidden]{display:none}
 .etape-titre{padding:0;font-family:var(--police-titre);font-weight:700;font-size:var(--t3);line-height:1.15}
@@ -337,14 +353,14 @@ svg.plan{width:100%;height:auto;background:var(--lin);border-radius:var(--rayon-
 .choix-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .choix{min-height:var(--choix);border-radius:var(--rayon-m);border:1px solid var(--filet);background:var(--blanc);display:flex;align-items:center;gap:10px;padding:8px 14px;font-weight:600;font-size:var(--t-secondaire);line-height:1.25;cursor:pointer;transition:transform var(--appui) ease-out}
 .choix:active{transform:scale(var(--enfonce))}
-.choix input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--sapin)}
-.choix:has(input:checked){border:2px solid var(--sapin);background:var(--lin);padding:7px 13px}
+.choix input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--marque)}
+.choix:has(input:checked){border:2px solid var(--marque);background:var(--lin);padding:7px 13px}
 .choix:has(input:focus-visible){outline:var(--anneau-focus);outline-offset:2px}
 .choix-trois{grid-template-columns:repeat(3,minmax(0,1fr))}
 .choix-creneau{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
 .choix-creneau input{position:absolute;opacity:0;width:1px;height:1px}
 .choix-creneau{position:relative}
-.choix-creneau:has(input:checked){background:var(--sapin);color:var(--chaux);border-color:var(--sapin)}
+.choix-creneau:has(input:checked){background:var(--marque);color:var(--chaux);border-color:var(--marque)}
 .choix-heures{font-weight:400;font-size:var(--t-mini)}
 .choix-photos{position:relative;border-style:dashed;justify-content:center}
 .choix-photos .icone{width:22px;height:22px}
@@ -394,10 +410,10 @@ svg.plan{width:100%;height:auto;background:var(--lin);border-radius:var(--rayon-
 .formule-prix{font-weight:700;font-size:1.125rem}
 .formule p{font-size:var(--t-base);color:var(--zinc)}
 .formule-1{background:var(--blanc);border:1px solid var(--joint)}
-.formule-2{background:var(--sapin);color:var(--chaux);border-radius:var(--rayon-2xl)}
+.formule-2{background:var(--marque);color:var(--chaux);border-radius:var(--rayon-2xl)}
 .formule-2 p,.formule-etiquette{color:var(--lin);font-size:var(--t-secondaire)}
 .formule-2 h3{font-size:calc(var(--t3) + 4px)}
-.formule-3{border:2px solid var(--sapin)}
+.formule-3{border:2px solid var(--marque)}
 .formule-3 p{color:var(--ardoise)}
 .chantier{display:flex;flex-direction:column;gap:24px}
 .chantier-texte{display:flex;flex-direction:column;gap:14px}
@@ -427,7 +443,7 @@ tbody th{font-weight:700}
 .coordonnees{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin-bottom:12px}
 .coordonnees dt{font-weight:600}
 .coordonnees dd{margin:0}
-.gros-numero{font-family:var(--police-titre);font-weight:700;font-size:1.5rem;color:var(--sapin)}
+.gros-numero{font-family:var(--police-titre);font-weight:700;font-size:1.5rem;color:var(--marque)}
 .contact-actions{display:flex}
 
 /* ---------- Pied de page et barre d'appel ---------- */
@@ -503,7 +519,7 @@ tbody th{font-weight:700}
   .aa-intro-court{display:none}
   .aa-texte .lien-fort{display:inline}
   .section-aa{padding-top:8px}
-  .fond-sapin h2{margin-bottom:40px}
+  .fond-marque h2{margin-bottom:40px}
   .deroule{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:28px}
   .deroule li{display:flex;flex-direction:column;gap:6px;border-top:2px solid var(--lin);padding:16px 0 0}
   .deroule strong{font-size:1.125rem}
@@ -590,7 +606,40 @@ tbody th{font-weight:700}
 }
 
 /* ---------- Moins de mouvement : tout est coupé ---------- */
+/* ---------- Mouvement ajouté à la demande du client : sobre, jamais sur le formulaire ---------- */
+.bouton{transition:transform var(--survol) var(--sortie),background-color var(--survol) ease-out,box-shadow var(--survol) ease-out}
+.bouton-devis{position:relative;overflow:hidden;isolation:isolate}
+.bouton-devis::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s var(--sortie)}
+@keyframes sonnerie{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}45%{transform:rotate(11deg)}70%{transform:rotate(-6deg)}}
+.photo-img img{transition:transform var(--duree-photo) var(--sortie)}
+.choix{transition:transform var(--appui) ease-out,background-color var(--survol) ease-out,border-color var(--survol) ease-out}
+.faq details[open] p{animation:fondu .35s var(--sortie)}
+@keyframes fondu{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* Transition douce d'une page à l'autre (navigateurs récents ; sans effet ailleurs) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.22s ease-out both sortie-page}
+::view-transition-new(root){animation:.32s var(--sortie) both entree-page}
+@keyframes sortie-page{to{opacity:0}}
+@keyframes entree-page{from{opacity:0;transform:translateY(8px)}}
+/* Photo du haut de l'accueil : se dévoile une fois au chargement */
+.js-anime .hero-accueil .hero-photo{animation:devoile 1s var(--sortie) .15s both}
+.js-anime .hero-accueil .etiquette-photo{animation:arrivee .6s var(--sortie) .6s both}
+@keyframes devoile{from{clip-path:inset(0 0 100% 0);transform:scale(1.03)}to{clip-path:inset(0);transform:none}}
+/* Changement d'étape du devis */
+.js-anime .pas-a-pas .etape:not([hidden]){animation:arrivee .35s var(--sortie)}
+/* Menu du téléphone : panneau qui glisse, liens en cascade */
+.js-anime .panneau:not([hidden]){animation:panneau-entre .35s var(--sortie)}
+.js-anime .panneau:not([hidden]) nav a,.js-anime .panneau:not([hidden]) .panneau-actions{animation:arrivee .45s var(--sortie) both}
+.panneau nav a:nth-child(2){animation-delay:40ms}.panneau nav a:nth-child(3){animation-delay:80ms}.panneau nav a:nth-child(4){animation-delay:120ms}
+.panneau nav a:nth-child(5){animation-delay:160ms}.panneau nav a:nth-child(6){animation-delay:200ms}.panneau nav a:nth-child(7){animation-delay:240ms}
+.panneau nav a:nth-child(8){animation-delay:280ms}.panneau .panneau-actions{animation-delay:320ms}
+@keyframes panneau-entre{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+/* Apparitions au défilement : une fois, de bas en haut ; une liste = un seul effet en cascade */
+.js-anime .a-reveler{opacity:0;transform:translateY(var(--montee))}
+.js-anime .a-reveler.revele{opacity:1;transform:none;transition:opacity var(--duree-revele) var(--sortie) var(--delai,0ms),transform var(--duree-revele) var(--sortie) var(--delai,0ms)}
+
 @media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .bouton:active,.leve:active,.choix:active{transform:none}
 }

@@ -64,7 +64,7 @@ def service(id_):
 
 
 # Couleurs hors CSS par nature : theme-color et icône d'onglet (même palette que :root de style.css).
-COULEUR_SAPIN, COULEUR_JAUNE = "#1F4A3C", "#F2C318"
+COULEUR_MARQUE, COULEUR_CUIVRE = "#2E2A27", "#D8915F"
 
 # ---------- Icônes (maquette) ----------
 def icone(trace, classe="icone"):
@@ -240,7 +240,7 @@ def page(fichier, title, description, corps, courant="", fil=None, jsonld=(), au
 <title>{E(title)}</title>
 <meta name="description" content="{E(description)}">
 {canon}
-<meta name="theme-color" content="{COULEUR_SAPIN}">
+<meta name="theme-color" content="{COULEUR_MARQUE}">
 <meta name="format-detection" content="telephone=no">
 {'<meta name="robots" content="noindex">' if fichier == "404.html" else ""}
 <meta property="og:type" content="website">
@@ -254,7 +254,7 @@ def page(fichier, title, description, corps, courant="", fil=None, jsonld=(), au
 <meta name="twitter:title" content="{E(title)}">
 <meta name="twitter:description" content="{E(description)}">
 <meta name="twitter:image" content="{partage}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23{COULEUR_SAPIN[1:]}'/%3E%3Crect x='16' y='16' width='9' height='9' fill='%23{COULEUR_JAUNE[1:]}'/%3E%3Cpath d='M7 25V9h14' fill='none' stroke='%23F5F5F2' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23{COULEUR_MARQUE[1:]}'/%3E%3Crect x='16' y='16' width='9' height='9' fill='%23{COULEUR_CUIVRE[1:]}'/%3E%3Cpath d='M7 25V9h14' fill='none' stroke='%23F5F5F2' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="polices/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="polices/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -327,7 +327,7 @@ def avant_apres(legende=True, id_="aa-1"):
 def etapes_chantier():
     lis = "".join(f'<li><span class="etape-numero">{i + 1:02d}</span><div><strong>{E(t)}</strong><span>{E(d)}</span></div></li>'
                   for i, (t, d) in enumerate(C.ETAPES))
-    return f"""<section class="section fond-sapin"><div class="conteneur">
+    return f"""<section class="section fond-marque"><div class="conteneur">
   <h2>Comment se passe votre chantier</h2>
   <ol class="deroule">{lis}</ol>
 </div></section>"""
@@ -580,7 +580,7 @@ def page_service(s):
   <div class="faq">{faq}</div>
 </div></section>
 
-<section class="bandeau-appel fond-sapin"><div class="conteneur">
+<section class="bandeau-appel fond-marque"><div class="conteneur">
   <div><h2>{E(d["appel"][0])}</h2><p>{E(d["appel"][1])}</p></div>
   <div class="actions">{bouton_appel(TEL, "bouton-grand")}<a class="bouton bouton-clair bouton-grand" href="devis.html?projet={s["id"]}">Commencer ma demande</a></div>
 </div></section>"""
@@ -698,7 +698,7 @@ def page_pros():
   <h2>Ce que nous faisons pour vous</h2>
   <ul class="comprend">{det}</ul>
 </div></section>
-<section class="bandeau-appel fond-sapin"><div class="conteneur">
+<section class="bandeau-appel fond-marque"><div class="conteneur">
   <div><h2>Un logement à remettre en état ?</h2><p>Devis sous 48 h ouvrées après visite.</p></div>
   <div class="actions">{bouton_appel(TEL, "bouton-grand")}<a class="bouton bouton-clair bouton-grand" href="devis.html">Commencer ma demande</a></div>
 </div></section>"""
