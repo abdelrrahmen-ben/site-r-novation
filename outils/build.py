@@ -175,7 +175,7 @@ def pied(autres=None):
     <nav class="pied-pages" aria-label="Pages"><strong>L'atelier</strong>{pages}</nav>
     <nav class="pied-infos" aria-label="Informations légales"><strong>Informations</strong><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Politique de confidentialité</a><a href="cookies.html">Gestion des cookies</a><a href="cgv.html">Conditions générales</a></nav>
   </div>
-  <div class="pied-bas"><span>SIRET {E(SITE["siret"])} · Assurance décennale : {E(SITE["decennale"])}</span>{demo}</div>
+  <div class="pied-bas"><span>SIRET {E(SITE["siret"])} · Assurance décennale : {E(SITE["decennale"])}</span>{demo}<a href="https://abdelben.fr/">Site réalisé par Abdel Ben</a></div>
 </div></footer>
 <div class="barre-appel">{bouton_appel(TEL)}<a class="bouton bouton-devis" href="devis.html">Devis</a></div>"""
 
