@@ -742,7 +742,7 @@ def pages_legales():
                C.CONFIDENTIALITE, "Politique de confidentialité | Atelier Garnier",
                "Données du formulaire de devis d'Atelier Garnier Rénovation : finalité, base légale, durée, destinataires, aucun cookie, vos droits.")
     page_texte("cookies.html", "Gestion des cookies", "", C.COOKIES, "Gestion des cookies | Atelier Garnier Rénovation",
-               "Le site Atelier Garnier Rénovation ne dépose aucun cookie : aucune mesure d'audience, aucune publicité, rien à accepter.")
+               "Le site Atelier Garnier Rénovation ne dépose aucun cookie : statistiques de visites sans cookie, aucune publicité, rien à accepter.")
     page_texte("cgv.html", "Conditions générales", "Devis, prix, paiement, rétractation et garanties : les règles qui s'appliquent à nos chantiers.",
                C.CGV, "Conditions générales | Atelier Garnier Rénovation",
                "Conditions générales d'Atelier Garnier Rénovation : devis gratuit et détaillé, prix TTC, acompte, rétractation, réception, garanties.")
