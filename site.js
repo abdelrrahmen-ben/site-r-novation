@@ -372,3 +372,22 @@ rails();
 avantApres();
 indiceAvantApres();
 devis();
+
+
+/* ---------- signature : barre d'appel intelligente (commune aux sites d'Abdel Ben) ----------
+   La barre « Appeler / Devis » du bas n'apparaît que quand aucun bouton d'appel ou de devis n'est visible
+   (haut de page, en-tête, formulaire, pied de page). Sans JavaScript, elle reste affichée. */
+(function () {
+  const barre = document.querySelector(".barre-appel");
+  if (!barre) return;
+  document.documentElement.classList.add("sig");
+  const cibles = [...document.querySelectorAll('a.bouton[href^="tel:"], a.bouton[href*="devis"], a.bouton[href*="contact"], form, .pied')]
+    .filter((el) => !el.closest(".barre-appel, .panneau"));
+  if (!("IntersectionObserver" in window) || !cibles.length) { barre.classList.add("barre-visible"); return; }
+  const visibles = new Set();
+  const voir = new IntersectionObserver((entrees) => {
+    entrees.forEach((e) => (e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target)));
+    barre.classList.toggle("barre-visible", visibles.size === 0);
+  }, { rootMargin: "0px 0px -84px 0px" });
+  cibles.forEach((c) => voir.observe(c));
+})();

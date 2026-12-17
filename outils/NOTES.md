@@ -28,3 +28,12 @@ Choix faits sans question pendant la construction (la solution la plus simple à
 - 14/12/2026 : « je veux pas de couleur foncée », plus de bleu. Site entièrement clair : en-tête blanc, pied de page et bloc pros en pierre (#ECE5DA), bleu clair remplacé par un sable (#F1E4D1) gardé sous le nom --lin, déroulé sur sable. --marque devient un brun cuivré #8E4B22 utilisé seulement en texte (liens, chiffres, étoiles) et en contour (bouton devis blanc à bord brun). Cuivre #D8915F conservé pour le bouton d'appel. Texte en brun très foncé #2A2420 (indispensable pour la lecture). Contrastes AA vérifiés sur 6 pages.
 - 14/12/2026 : « pas de blanc ». Plus aucun blanc pur : --blanc devient une crème #F7EFE3 (en-tête, formulaire, champs, cartes claires), fond des pages beige #F1E8DA, pierre #E7DBC9, sable #ECD9BE. Contrastes AA revérifiés.
 - 14/12/2026 : palette 21 « Ciel et abricot » choisie (mélange des palettes 11 et 16, comparatif dans captures/palettes.html). Fond beige #F2EEE7, crème #F9F6F1, bleu ciel #D9E6EF (bandeaux), bleu pâle #E7F1F6 (cartes, pied), bouton d'appel abricot #ECB27E (variable --abricot), liens et chiffres bleu #2F5F86. Contrastes AA vérifiés sur 8 pages.
+
+
+## Signature commune avec abdelben.fr (décembre 2026)
+- Texte en Public Sans (polices/public-sans-latin.woff2), titres à empattements propres au métier.
+- Petits titres au-dessus des titres de section : `SURTITRES` et `ajouter_surtitres()` dans outils/build.py (ajoutés à la génération, dans `<main>` seulement). Pour en ajouter un : début du titre → petit mot.
+- Couleurs d'accompagnement et réglages `--sig-*` dans `:root` de style.css ; bloc « Signature commune » en fin de style.css.
+- Barre « Appeler / Devis » du bas : visible seulement quand aucun bouton d'appel ou de devis, formulaire ou pied de page n'est à l'écran (site.js, fin du fichier). Sans JavaScript, elle reste affichée.
+- Fondu entre les pages (@view-transition), questions fréquentes animées, mouvement coupé si « réduire les animations ».
+- Garnier : titres en Fraunces (graisse --graisse-titre), olive pâle pour le déroulé du chantier, pied de page ardoise.

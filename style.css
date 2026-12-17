@@ -3,10 +3,9 @@
    RÉGLAGES : couleurs, polices, tailles, rayons, ombres et dimensions sont dans :root, ici, et nulle part ailleurs.
    Les blocs @media ne changent que ces variables ou la mise en page. */
 /* Polices hébergées sur le site (licence SIL OFL), jeu latin : aucune requête vers Google */
-@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(polices/barlow-semi-condensed-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(polices/barlow-semi-condensed-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400 700;font-display:swap;src:url(polices/source-sans-3.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:400 600;font-display:swap;src:url(polices/fraunces-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(polices/public-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   /* ===== Couleurs (planche « Design tokens » de la maquette) ===== */
   /* Palette 21 « Ciel et abricot » (choix du client, 14/12/2026) : base beige, bleu ciel, bouton abricot.
@@ -27,6 +26,12 @@
   --trait-pierre:#C3D3DF;   /* séparateurs sur fond bleu pâle */
   --trait-pied:#C9D7E1;     /* séparateur du pied de page */
   --blanc:#F9F6F1;          /* crème : en-tête, formulaire, champs, cartes claires (aucun blanc pur) */
+  /* Couleurs d'accompagnement (signature commune) : olive pour un fond de section, abricot pour les traits, pied de page foncé */
+  --olive-pale:#E8EADF;     /* fond de la section « Comment se passe votre chantier » */
+  --olive-fonce:#4E5A3A;    /* texte sur olive pâle : 7,2 */
+  --sur-ardoise:#F2EEE7;    /* texte sur ardoise (pied de page) */
+  --sur-ardoise-doux:#CFC6BB;
+  --sig-detail:var(--abricot-fonce); --sig-surtitre:var(--zinc); --sig-surtitre-sombre:var(--sur-ardoise-doux); --sig-filet:var(--joint); --sig-courbe:var(--sortie);
   --erreur:#A3221A;         /* messages d'erreur : 6,6 sur chaux */
   --voile-clair:var(--marque-pale); /* survol des boutons contour */
 
@@ -38,8 +43,8 @@
   --anneau-focus:3px solid var(--marque);
 
   /* ===== Polices ===== */
-  --police-titre:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
-  --police-texte:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --police-titre:"Fraunces",Georgia,"Times New Roman",serif; --graisse-titre:560;
+  --police-texte:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 
   /* ===== Tailles (téléphone ; changées plus bas pour la tablette et l'ordinateur) ===== */
   --t1:2.125rem;          /* h1 : 34 px */
@@ -89,7 +94,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
 body{margin:0;background:var(--chaux);color:var(--ardoise);font-family:var(--police-texte);font-size:var(--t-base);line-height:var(--interligne);padding-bottom:calc(var(--barre-appel) + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:var(--police-titre);font-weight:700;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--police-titre);font-weight:var(--graisse-titre);margin:0;text-wrap:balance}
 h1{font-size:var(--t1);line-height:1.04;letter-spacing:-.01em}
 h2{font-size:var(--t2);line-height:var(--interligne-titre)}
 h3{font-size:var(--t3);line-height:1.12}
@@ -162,7 +167,7 @@ a[href^="tel:"]{white-space:nowrap}
 .entete.cachee{transform:translateY(-100%)}
 .entete .conteneur{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;padding-top:12px;padding-bottom:12px}
 .logo{color:var(--ardoise);text-decoration:none;display:flex;flex-direction:column}
-.logo-nom{font-family:var(--police-titre);font-weight:700;font-size:var(--t-logo);line-height:1.1;letter-spacing:.01em}
+.logo-nom{font-family:var(--police-titre);font-weight:var(--graisse-titre);font-size:var(--t-logo);line-height:1.1;letter-spacing:.01em}
 .logo-metier{font-size:.8125rem;line-height:1.3;color:var(--zinc)}
 .nav,.entete-actions{display:none}
 .nav a{color:var(--ardoise);text-decoration:none}
@@ -180,7 +185,7 @@ a[href^="tel:"]{white-space:nowrap}
 .panneau-haut{display:flex;justify-content:space-between;align-items:center;min-height:var(--cible)}
 .bouton-fermer{height:var(--cible);padding:0 14px;border-radius:var(--rayon-m);border:1px solid var(--filet);background:transparent;color:var(--ardoise);font-weight:600;cursor:pointer}
 .panneau nav{display:flex;flex-direction:column}
-.panneau nav a{color:var(--ardoise);text-decoration:none;font-family:var(--police-titre);font-weight:700;font-size:1.5rem;padding:10px 0;border-bottom:1px solid var(--joint)}
+.panneau nav a{color:var(--ardoise);text-decoration:none;font-family:var(--police-titre);font-weight:var(--graisse-titre);font-size:1.5rem;padding:10px 0;border-bottom:1px solid var(--joint)}
 .panneau nav a[aria-current="page"]{color:var(--marque)}
 .panneau-actions{display:flex;flex-direction:column;gap:10px}
 .panneau .bouton-devis{background:var(--blanc)}
@@ -210,7 +215,7 @@ a[href^="tel:"]{white-space:nowrap}
 .preuves-grille{display:flex;flex-direction:column;gap:20px}
 .chiffres{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 24px}
 .chiffres > div{display:flex;flex-direction:column;font-size:var(--t-petit)}
-.chiffre{font-family:var(--police-titre);font-weight:700;font-size:var(--t-chiffre);line-height:1;color:var(--marque);font-variant-numeric:tabular-nums}
+.chiffre{font-family:var(--police-titre);font-weight:var(--graisse-titre);font-size:var(--t-chiffre);line-height:1;color:var(--marque);font-variant-numeric:tabular-nums}
 .preuves-liste{display:flex;flex-direction:column;gap:8px;font-size:var(--t-secondaire)}
 .preuves-liste li{display:flex;gap:10px;align-items:flex-start}
 .coche{width:20px;height:20px;flex:none;margin-top:2px;color:var(--marque);stroke-width:2.4}
@@ -276,7 +281,7 @@ a[href^="tel:"]{white-space:nowrap}
 .fond-marque h2{margin-bottom:22px}
 .deroule{display:flex;flex-direction:column}
 .deroule li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding-bottom:18px}
-.etape-numero{font-family:var(--police-titre);font-weight:700;font-size:var(--t-numero);line-height:1;color:var(--marque)}
+.etape-numero{font-family:var(--police-titre);font-weight:var(--graisse-titre);font-size:var(--t-numero);line-height:1;color:var(--marque)}
 .deroule li div{display:flex;flex-direction:column;gap:2px}
 .deroule strong{font-size:1.0625rem}
 .deroule span:not(.etape-numero){font-size:var(--t-secondaire);color:var(--zinc)}
@@ -349,7 +354,7 @@ svg.plan{width:100%;height:auto;background:var(--lin);border-radius:var(--rayon-
 .progression[aria-valuenow="3"] span{background:var(--marque)}
 .etape{margin:0;padding:0;border:0;min-width:0;display:flex;flex-direction:column;gap:16px}
 .etape[hidden]{display:none}
-.etape-titre{padding:0;font-family:var(--police-titre);font-weight:700;font-size:var(--t3);line-height:1.15}
+.etape-titre{padding:0;font-family:var(--police-titre);font-weight:var(--graisse-titre);font-size:var(--t3);line-height:1.15}
 .etape-titre:focus{outline:none}
 .devis:not(.pas-a-pas) .etape-tete,.devis:not(.pas-a-pas) [data-suivant],.devis:not(.pas-a-pas) [data-retour]{display:none}
 .choix-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -399,7 +404,7 @@ svg.plan{width:100%;height:auto;background:var(--lin);border-radius:var(--rayon-
 .reperes{display:flex;flex-wrap:wrap;gap:20px 40px;padding:16px 0;border-top:1px solid var(--joint);border-bottom:1px solid var(--joint)}
 .reperes > div{display:flex;flex-direction:column}
 .repere-libelle{font-size:var(--t-secondaire);color:var(--zinc)}
-.repere-valeur{font-family:var(--police-titre);font-weight:700;font-size:var(--t-repere);line-height:1.15}
+.repere-valeur{font-family:var(--police-titre);font-weight:var(--graisse-titre);font-size:var(--t-repere);line-height:1.15}
 .photo-service{aspect-ratio:4/5;background:var(--lin);border-radius:var(--rayon-xl)}
 .deux-parts{display:flex;flex-direction:column;gap:20px}
 .comprend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:0 40px}
@@ -445,7 +450,7 @@ tbody th{font-weight:700}
 .coordonnees{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin-bottom:12px}
 .coordonnees dt{font-weight:600}
 .coordonnees dd{margin:0}
-.gros-numero{font-family:var(--police-titre);font-weight:700;font-size:1.5rem;color:var(--marque)}
+.gros-numero{font-family:var(--police-titre);font-weight:var(--graisse-titre);font-size:1.5rem;color:var(--marque)}
 .contact-actions{display:flex}
 
 /* ---------- Pied de page et barre d'appel ---------- */
@@ -457,11 +462,11 @@ tbody th{font-weight:700}
 .pied-entreprise{grid-column:1/-1;gap:2px}
 .pied-services{display:none}
 .pied-colonnes strong{color:var(--ardoise)}
-.pied-nom{font-family:var(--police-titre);font-weight:700;font-size:1.375rem;color:var(--ardoise)}
-.pied-tel{color:var(--ardoise);font-weight:700}
-.pied a.pied-tel{color:var(--ardoise)}
+.pied-nom{font-family:var(--police-titre);font-weight:var(--graisse-titre);font-size:1.375rem;color:var(--ardoise)}
+.pied-tel{color:var(--sur-ardoise);font-weight:700}
+.pied a.pied-tel{color:var(--sur-ardoise)}
 .pied-autres{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:var(--t-base);font-weight:600}
-.pied .pied-autres a{color:var(--ardoise)}
+.pied .pied-autres a{color:var(--sur-ardoise)}
 .pied-bas{border-top:1px solid var(--trait-pied);padding-top:14px;display:flex;flex-direction:column;gap:6px;font-size:var(--t-mini)}
 .pied-demo{font-weight:700;color:var(--ardoise)}
 .barre-appel{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--chaux);border-top:1px solid var(--joint);padding:10px 12px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px;box-shadow:var(--ombre-barre)}
@@ -539,7 +544,7 @@ tbody th{font-weight:700}
   .realisation-carre .realisation-titre{font-size:1.125rem}
   .avis-bloc{flex-direction:row;flex-wrap:wrap;gap:40px 56px;align-items:flex-start}
   .avis-tete{flex:1 1 260px;gap:8px}
-  .avis-note{font-family:var(--police-titre);font-weight:700;font-size:3.5rem;line-height:1;color:var(--ardoise)}
+  .avis-note{font-family:var(--police-titre);font-weight:var(--graisse-titre);font-size:3.5rem;line-height:1;color:var(--ardoise)}
   .avis-nombre{font-size:1rem}
   .avis-liste{flex:999 1 600px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
   .avis-liste > li{width:auto}
@@ -645,3 +650,46 @@ tbody th{font-weight:700}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .bouton:active,.leve:active,.choix:active{transform:none}
 }
+
+/* =====================================================================
+   Signature commune aux sites d'Abdel Ben (portfolio, Plomberie Duval, Atelier Garnier) :
+   texte en Public Sans, titres à empattements, petits titres avec un trait, couleur de détail,
+   barre d'appel visible seulement quand aucun bouton d'appel ou de devis n'est à l'écran,
+   fondu entre les pages, questions qui s'ouvrent en douceur.
+   ===================================================================== */
+:root{interpolate-size:allow-keywords}
+h1,h2,h3,h4{letter-spacing:-.01em}
+.titre-bloc{min-width:0}
+.surtitre{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:600 .8125rem/1.3 var(--police-texte);letter-spacing:.08em;text-transform:uppercase;color:var(--sig-surtitre)}
+.surtitre::before{content:"";flex:0 0 24px;height:1.5px;background:var(--sig-detail)}
+.fond-ardoise .surtitre,.pied .surtitre{color:var(--sig-surtitre-sombre)}
+details::details-content{block-size:0;overflow:hidden;transition:block-size .32s var(--sig-courbe),content-visibility .32s allow-discrete}
+details[open]::details-content{block-size:auto}
+/* Barre d'appel : glisse hors de l'écran quand un bouton d'appel ou de devis est déjà visible */
+.barre-appel{transition:transform .34s var(--sig-courbe),visibility 0s}
+.sig .barre-appel:not(.barre-visible){transform:translateY(calc(100% + 32px));visibility:hidden;transition:transform .34s var(--sig-courbe),visibility 0s .34s}
+@media (min-width:48rem){
+  .barre-appel{display:grid;left:auto;right:24px;bottom:24px;width:380px;padding:10px;border:1px solid var(--sig-filet);border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 24px 48px -24px rgba(0,0,0,.35)}
+}
+/* Passage d'une page à l'autre : fondu court, l'en-tête reste en place */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .entete{view-transition-name:entete}
+  ::view-transition-old(root){animation:sig-sortie .2s var(--sig-courbe) both}
+  ::view-transition-new(root){animation:sig-entree .36s var(--sig-courbe) both}
+}
+@keyframes sig-sortie{to{opacity:0}}
+@keyframes sig-entree{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.barre-appel,details::details-content{transition:none}}
+
+/* Garnier : déroulé sur olive pâle, pied de page foncé */
+.section.fond-marque{background:var(--olive-pale)}
+.fond-marque .etape-numero{color:var(--olive-fonce)}
+.pied{background:var(--ardoise);color:var(--sur-ardoise-doux)}
+.pied a{color:var(--sur-ardoise)}
+.pied-nom,.pied h2,.pied h3,.pied strong{color:var(--sur-ardoise)}
+.pied :focus-visible{outline-color:var(--sur-ardoise)}
+footer.pied p,footer.pied li,footer.pied span{color:var(--sur-ardoise-doux)}
+footer.pied a,footer.pied .pied-nom,footer.pied strong{color:var(--sur-ardoise)}
+/* Fraunces est plus large que l'ancienne police : grand titre un peu réduit sur ordinateur */
+@media (min-width:64rem){:root{--t1:3.125rem}}

@@ -23,7 +23,7 @@ ETAPES = [
     ("Visite et mesures", "Sur place, 45 min à 1 h, gratuite et sans engagement."),
     ("Devis détaillé", "Chaque poste chiffré séparément, sous 5 jours ouvrés."),
     ("Planning et finitions", "Date de début fixée, carrelages et peintures choisis sur échantillons."),
-    ("Travaux suivis", "Un point photo par SMS chaque vendredi, un seul interlocuteur."),
+    ("Travaux suivis", "Un point photo par SMS chaque vendredi, avec votre chef de chantier."),
     ("Réception", "Visite ensemble, réserves notées et levées, procès-verbal signé."),
 ]
 
@@ -109,7 +109,7 @@ SERVICES = {
         "title": "Rénovation de cuisine à Lyon | Atelier Garnier",
         "description": "Rénovation de cuisine à Lyon : réseaux, crédence, sol, pose de votre cuisine. De 6 000 à 15 000 € TTC hors meubles. Démonstration.",
         "h1": "Rénovation de cuisine à Lyon",
-        "chapo": "Démolition, arrivées d'eau et d'électricité, sol, crédence, puis pose de votre cuisine ou de celle de votre cuisiniste : un seul chantier, un seul interlocuteur.",
+        "chapo": "Démolition, arrivées d'eau et d'électricité, sol, crédence, puis pose de votre cuisine ou de celle de votre cuisiniste. Toute la cuisine est suivie par la même équipe.",
         "prix": ("Prix indicatif, hors meubles", "6 000 à 15 000 € TTC", "pour 8 à 14 m², gamme intermédiaire"),
         "duree": ("Durée des travaux", "2 à 4 semaines", "selon les réseaux à déplacer"),
         "bouton": "Demander un devis cuisine",
@@ -241,7 +241,7 @@ SERVICES = {
         "title": "Rénovation complète d'appartement à Lyon | Atelier Garnier",
         "description": "Rénovation complète d'appartement ou de maison à Lyon : tous corps d'état, un planning, un interlocuteur. 800 à 1 400 € TTC le m². Démonstration.",
         "h1": "Rénovation complète d'appartement à Lyon",
-        "chapo": "Tous les corps d'état coordonnés, un planning unique, un seul interlocuteur : vous retrouvez un logement fini, sans courir après six artisans.",
+        "chapo": "Tous les corps d'état sont coordonnés sur un seul planning, avec un chef de chantier qui vous tient au courant. Vous retrouvez un logement fini.",
         "prix": ("Prix indicatif, fournitures comprises", "800 à 1 400 € TTC le m²", "selon l'état et les finitions"),
         "duree": ("Durée des travaux", "6 à 12 semaines", "pour un T2 à un T4"),
         "bouton": "Demander un devis rénovation complète",

@@ -66,6 +66,25 @@ def service(id_):
 # Couleurs hors CSS par nature : theme-color et icône d'onglet (même palette que :root de style.css).
 COULEUR_MARQUE, COULEUR_CUIVRE, COULEUR_ENTETE = "#2F5F86", "#ECB27E", "#F9F6F1"
 
+# ---------- Petits titres au-dessus des titres de section (signature commune aux sites d'Abdel Ben) ----------
+SURTITRES = {'Ce que nous rénovons': 'Services', 'Une salle de bains de 1994': 'Avant, après', 'Comment se passe votre chantier': 'Méthode', 'Chantiers récents': 'Réalisations', "Ce qu'en disent nos clients": 'Avis clients', 'Lyon et 25 km autour': 'Zones', 'Professionnels et syndics': 'Professionnels', 'Votre devis en 3 étapes': 'Devis gratuit', 'Vos questions': 'Questions', 'Ce que comprend le chantier': 'Le chantier', 'Chantier type': 'Exemple', 'Parlez-nous de': 'Devis gratuit', 'Nous joindre': 'Contact', 'Un logement à remettre en état': 'Contact'}
+
+
+def ajouter_surtitres(doc):
+    debut, fin = doc.find("<main"), doc.find("</main>")
+    if debut < 0 or fin < 0:
+        return doc
+
+    def remplacer(m):
+        texte = html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
+        for cle, petit in SURTITRES.items():
+            if texte.startswith(cle):
+                return f'<div class="titre-bloc"><p class="surtitre" aria-hidden="true">{E(petit)}</p>{m.group(0)}</div>'
+        return m.group(0)
+    milieu = re.sub(r"<h2([^>]*)>(.*?)</h2>", remplacer, doc[debut:fin], flags=re.S)
+    return doc[:debut] + milieu + doc[fin:]
+
+
 # ---------- Icônes (maquette) ----------
 def icone(trace, classe="icone"):
     return (f'<svg class="{classe}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
@@ -255,8 +274,8 @@ def page(fichier, title, description, corps, courant="", fil=None, jsonld=(), au
 <meta name="twitter:description" content="{E(description)}">
 <meta name="twitter:image" content="{partage}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23{COULEUR_MARQUE[1:]}'/%3E%3Crect x='16' y='16' width='9' height='9' fill='%23{COULEUR_CUIVRE[1:]}'/%3E%3Cpath d='M7 25V9h14' fill='none' stroke='%23F5F5F2' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="preload" href="polices/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="polices/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>/* Animations seulement si le visiteur ne demande pas moins de mouvement. Sans JavaScript, tout reste visible. */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-anime");</script>
@@ -275,7 +294,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEl
 """
     doc = doc.replace('href="index.html"', 'href="./"').replace(BASE + "/index.html", BASE + "/")
     doc = re.sub(r"\n\n+", "\n", doc)
-    SORTIES[fichier] = doc
+    SORTIES[fichier] = ajouter_surtitres(doc)
 
 
 # ---------- Blocs réutilisés ----------
@@ -368,7 +387,7 @@ def section_zones(h="h2", lien=True):
   <div class="zones-texte">
     <{h}>Lyon et {SITE["geo"]["rayonKm"]} km autour</{h}>
     <div class="zones-groupes">{groupes}</div>
-    <p class="secondaire">Votre commune n'est pas listée ? Appelez-nous, nous vous le disons tout de suite.</p>
+    <p class="secondaire">Si votre commune n'est pas dans la liste, appelez-nous : nous vous disons tout de suite si nous pouvons venir.</p>
     {l}
   </div>
 </div></section>"""
